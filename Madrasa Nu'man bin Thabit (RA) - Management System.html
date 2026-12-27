@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدرسہ نعمان بن ثابت رحمہ اللہ | Madrasa Nu'man bin Thabit (RA)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for Urdu (Noto Nastaliq Urdu), Arabic (Amiri), and English (Inter) -->
+    <title>مدرسہ مینیجمنٹ سسٹم</title>
+    <!-- Google Fonts for Urdu, Arabic and English -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,1069 +12,982 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Chart.js for Dashboard Statistics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: {
-                            800: '#065f46',
-                            900: '#064e3b',
-                            950: '#022c22',
-                        },
-                        gold: {
-                            400: '#e2c26f',
-                            500: '#d4af37',
-                            600: '#b8941f',
-                        }
-                    },
-                    fontFamily: {
-                        urdu: ['"Noto Naskh Arabic"', '"Noto Nastaliq Urdu"', 'serif'],
-                        arabic: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
-                        sans: ['"Inter"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Subtle Islamic Geometric Pattern Background */
+        /* Base and layout utilities: no external CSS framework is needed */
+        *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+        body, h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+        ul { list-style: none; }
+        h1, h2, h3 { font-size: inherit; }
+        button, input, select { font: inherit; color: inherit; margin: 0; }
+        button { background: transparent; cursor: pointer; }
+        img, canvas { display: block; max-width: 100%; }
+        table { border-collapse: collapse; }
+        .block { display: block; } .flex { display: flex; } .grid { display: grid; } .hidden { display: none; }
+        .fixed { position: fixed; } .inset-0 { inset: 0; } .inset-x-4 { left: 1rem; right: 1rem; }
+        .inset-y-0 { top: 0; bottom: 0; } .start-0 { inset-inline-start: 0; } .bottom-4 { bottom: 1rem; }
+        .z-30 { z-index: 30; } .z-40 { z-index: 40; } .z-50 { z-index: 50; }
+        .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .grow { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+        .items-start { align-items: flex-start; } .items-center { align-items: center; } .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
+        .grid-cols-1 { grid-template-columns: minmax(0, 1fr); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gap-1 { gap: .25rem; } .gap-2 { gap: .5rem; } .gap-3 { gap: .75rem; }
+        .space-y-1 > * + * { margin-top: .25rem; } .space-y-3 > * + * { margin-top: .75rem; }
+        .w-5 { width: 1.25rem; } .w-16 { width: 4rem; } .w-24 { width: 6rem; } .w-64 { width: 16rem; } .w-full { width: 100%; } .w-1\/3 { width: 33.333%; }
+        .h-16 { height: 4rem; } .h-24 { height: 6rem; }
+        .max-w-sm { max-width: 24rem; } .max-w-md { max-width: 28rem; } .min-w-0 { min-width: 0; } .min-h-screen { min-height: 100vh; }
+        .object-contain { object-fit: contain; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
+        .p-3 { padding: .75rem; } .p-4 { padding: 1rem; } .px-3 { padding-inline: .75rem; } .px-4 { padding-inline: 1rem; } .px-6 { padding-inline: 1.5rem; }
+        .py-1 { padding-block: .25rem; } .py-2 { padding-block: .5rem; } .py-2\.5 { padding-block: .625rem; }
+        .pt-1 { padding-top: .25rem; } .pt-2 { padding-top: .5rem; } .pb-3 { padding-bottom: .75rem; }
+        .mt-1 { margin-top: .25rem; } .mt-4 { margin-top: 1rem; } .mt-12 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: .25rem; } .mb-2 { margin-bottom: .5rem; } .mb-3 { margin-bottom: .75rem; } .mb-4 { margin-bottom: 1rem; }
+        .ms-2 { margin-inline-start: .5rem; }
+        .text-xs { font-size: .75rem; } .text-sm { font-size: .875rem; } .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; } .text-2xl { font-size: 1.5rem; }
+        .font-bold { font-weight: 700; } .tracking-widest { letter-spacing: .1em; } .underline { text-decoration: underline; }
+        .whitespace-nowrap { white-space: nowrap; } .text-center { text-align: center; } .text-end { text-align: end; }
+        .text-white { color: #fff; } .text-slate-400 { color: #94a3b8; } .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; } .text-slate-800 { color: #1e293b; }
+        .text-emerald-800 { color: #065f46; } .text-emerald-900 { color: #064e3b; } .text-emerald-950 { color: #022c22; }
+        .text-gold-400 { color: #e2c26f; } .text-gold-600 { color: #b8941f; }
+        .bg-white { background: #fff; } .bg-slate-50 { background: #f8fafc; } .bg-slate-100 { background: #f1f5f9; }
+        .bg-emerald-800 { background: #065f46; } .bg-emerald-900 { background: #064e3b; } .bg-gold-500 { background: #d4af37; }
+        .bg-gold-400\/30 { background: rgba(226,194,111,.3); } .bg-red-600 { background: #dc2626; } .bg-red-700 { background: #b91c1c; }
+        .bg-amber-500 { background: #f59e0b; } .bg-black\/40 { background: rgba(0,0,0,.4); }
+        .border-b { border-bottom-width: 1px; } .border-t { border-top-width: 1px; } .border-b-4 { border-bottom-width: 4px; }
+        .border-double { border-style: double; } .border-emerald-900 { border-color: #064e3b; }
+        .border-slate-500 { border-color: #64748b; } .border-white\/10 { border-color: rgba(255,255,255,.1); }
+        .rounded-lg { border-radius: .5rem; } .rounded-xl { border-radius: .75rem; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); } .pointer-events-none { pointer-events: none; }
+        .hover\:bg-emerald-800:hover { background: #065f46; }
+        .\!mb-0 { margin-bottom: 0 !important; } .\!w-auto { width: auto !important; }
+        .\!px-2 { padding-inline: .5rem !important; } .\!py-1 { padding-block: .25rem !important; }
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:p-6 { padding: 1.5rem; } .sm\:text-2xl { font-size: 1.5rem; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:flex { display: flex; } .lg\:hidden { display: none; } .lg\:static { position: static; } .lg\:invisible { visibility: hidden; }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media print { .print\:inline { display: inline; } }
+
+        body { font-family: "Noto Naskh Arabic", "Inter", sans-serif; }
+        body.lang-ar { font-family: "Amiri", "Noto Naskh Arabic", serif; }
+        body.lang-en { font-family: "Inter", sans-serif; }
         .islamic-pattern {
             background-color: #064e3b;
-            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
-                              radial-gradient(rgba(212, 175, 55, 0.08) 1px, #064e3b 1px);
+            background-image: radial-gradient(rgba(212,175,55,.14) 1px, transparent 1px);
             background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
         }
-        body.lang-ur, body.lang-ps {
-            font-family: "Noto Naskh Arabic", "Inter", sans-serif;
-        }
-        body.lang-ar {
-            font-family: "Amiri", "Noto Naskh Arabic", serif;
-        }
-        body.lang-en {
-            font-family: "Inter", sans-serif;
-        }
-        /* Smooth scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #065f46; border-radius: 4px; }
+        .field { border: 1px solid #cbd5e1; border-radius: .5rem; padding: .5rem .75rem; font-size: .875rem; width: 100%; background: #fff; }
+        .btn { border-radius: .5rem; padding: .5rem 1rem; font-size: .875rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
+        .btn-main { background: #064e3b; color: #fff; }
+        .btn-gold { background: #d4af37; color: #022c22; }
+        .btn-red { background: #fef2f2; color: #b91c1c; }
+        .btn-soft { background: #ecfdf5; color: #064e3b; }
+        .card { background: #fff; border-radius: 1rem; padding: 1.25rem; border: 1px solid #f1f5f9; box-shadow: 0 1px 2px rgba(0,0,0,.05); margin-bottom: 1.25rem; }
+        table.data { width: 100%; font-size: .875rem; text-align: start; border-collapse: collapse; }
+        table.data th { background: #064e3b; color: #fff; padding: .6rem; text-align: start; white-space: nowrap; }
+        table.data td { padding: .6rem; border-bottom: 1px solid #f1f5f9; }
+        table.data td:first-child { white-space: nowrap; }
+        table.sheet { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        table.sheet > thead > tr > td, table.sheet > tbody > tr > td { padding: 0; }
         @media print {
             .no-print { display: none !important; }
-            .print-full { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+            body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            #shell, #main-wrap, main { display: block !important; overflow: visible !important; padding: 0 !important; min-height: 0 !important; }
+            .card { box-shadow: none; border: 0; padding: 0; }
+            .scroll-x { overflow: visible !important; }
+            table.data { font-size: 11px; }
+            table.data th, table.data td { border: 1px solid #94a3b8; padding: 4px; white-space: normal; }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 lang-ur min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <div id="toast" class="no-print fixed bottom-4 inset-x-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+    <div id="root"></div>
 
-    <!-- Toast Notification Container (confirm() only before deleting data) -->
-    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+<script>
+/* =========================================================
+   1. TRANSLATIONS  —  key: [Urdu, Arabic, Dari, Pashto, English]
+   ========================================================= */
+const LANGS = [['ur','اردو'], ['ar','العربية'], ['fa','دری'], ['ps','پښتو'], ['en','English']];
+const T = {
+    app_name: ['مدرسہ مینیجمنٹ سسٹم','نظام إدارة المدرسة','سیستم مدیریت مدرسه','د مدرسې د مدیریت سیستم','Madrasa Management System'],
+    language: ['زبان','اللغة','زبان','ژبه','Language'],
+    // setup & login
+    setup_title: ['ادارے کا اندراج','تسجيل المؤسسة','ثبت ادارہ','د ادارې ثبت','Set up your institution'],
+    inst_name: ['مدرسہ / جامعہ کا نام','اسم المدرسة / الجامعة','نام مدرسه / جامعه','د مدرسې / جامعې نوم','Madrasa / Jamia name'],
+    address: ['پتہ','العنوان','آدرس','پته','Address'],
+    phone: ['فون نمبر','رقم الهاتف','شماره تلفن','د تلیفون شمېره','Phone'],
+    logo: ['لوگو','الشعار','لوگو','لوګو','Logo'],
+    choose_file: ['فائل منتخب کریں','اختر ملفاً','انتخاب فایل','فایل وټاکئ','Choose file'],
+    mohtamim_account: ['مہتمم کا اکاؤنٹ','حساب المدير','حساب مهتمم','د مهتمم حساب','Principal (Mohtamim) account'],
+    full_name: ['پورا نام','الاسم الكامل','نام کامل','بشپړ نوم','Full name'],
+    username: ['صارف نام','اسم المستخدم','نام کاربری','د کارن نوم','Username'],
+    password: ['پاس ورڈ','كلمة المرور','رمز عبور','پټنوم','Password'],
+    new_password: ['نیا پاس ورڈ','كلمة مرور جديدة','رمز عبور جدید','نوی پټنوم','New password'],
+    old_password: ['موجودہ پاس ورڈ','كلمة المرور الحالية','رمز عبور فعلی','اوسنی پټنوم','Current password'],
+    keep_old: ['پہلے سے موجود ریکارڈ برقرار رکھیں','الاحتفاظ بالسجلات السابقة','سوابق قبلی حفظ شود','پخواني ریکارډونه وساتئ','Keep existing records'],
+    start: ['شروع کریں','ابدأ','آغاز','پیل','Start'],
+    login: ['لاگ اِن','تسجيل الدخول','ورود','ننوتل','Log in'],
+    logout: ['لاگ آؤٹ','تسجيل الخروج','خروج','وتل','Log out'],
+    bad_login: ['صارف نام یا پاس ورڈ غلط ہے','اسم المستخدم أو كلمة المرور غير صحيحة','نام کاربری یا رمز عبور نادرست است','د کارن نوم یا پټنوم ناسم دی','Wrong username or password'],
+    forgot: ['پاس ورڈ بھول گئے؟','نسيت كلمة المرور؟','رمز عبور را فراموش کرده‌اید؟','پټنوم مو هېر شوی؟','Forgot password?'],
+    recovery_code: ['بحالی کوڈ','رمز الاستعادة','کود بازیابی','د بیا رغونې کوډ','Recovery code'],
+    recovery_note: ['یہ کوڈ لکھ کر محفوظ جگہ رکھیں۔ پاس ورڈ بھولنے پر یہی کام آئے گا، اور یہ دوبارہ نہیں دکھایا جائے گا۔','اكتب هذا الرمز واحفظه في مكان آمن. تحتاجه إذا نسيت كلمة المرور، ولن يظهر مرة أخرى.','این کود را یادداشت کرده در جای امن نگه دارید. در صورت فراموشی رمز به کار می‌آید و دوباره نشان داده نمی‌شود.','دا کوډ ولیکئ او خوندي ځای کې یې وساتئ. د پټنوم د هېرېدو پر مهال پکارېږي او بیا نه ښودل کېږي.','Write this code down and keep it safe. You need it if you forget your password. It will not be shown again.'],
+    reset_password: ['پاس ورڈ تبدیل کریں','تغيير كلمة المرور','تغییر رمز عبور','پټنوم بدل کړئ','Change password'],
+    bad_code: ['کوڈ یا صارف نام درست نہیں','الرمز أو اسم المستخدم غير صحيح','کود یا نام کاربری درست نیست','کوډ یا د کارن نوم سم نه دی','Wrong code or username'],
+    short_password: ['پاس ورڈ کم از کم 6 حروف کا ہو','يجب ألا تقل كلمة المرور عن 6 أحرف','رمز عبور باید حداقل ۶ حرف باشد','پټنوم باید لږ تر لږه ۶ توري وي','Password needs at least 6 characters'],
+    user_exists: ['یہ صارف نام پہلے سے موجود ہے','اسم المستخدم موجود مسبقاً','این نام کاربری قبلاً موجود است','دا د کارن نوم له مخکې شته','This username already exists'],
+    // roles
+    role: ['عہدہ','الصفة','وظیفه','دنده','Role'],
+    r_mohtamim: ['مہتمم','المدير العام','مهتمم','مهتمم','Principal (Mohtamim)'],
+    r_nazim: ['ناظم','الناظم','ناظم','ناظم','Administrator (Nazim)'],
+    r_nigran: ['نگران','المشرف','نگران','څارونکی','Supervisor (Nigran)'],
+    r_ustad: ['استاد','المدرّس','استاد','استاد','Teacher (Ustad)'],
+    // navigation
+    dashboard: ['ڈیش بورڈ','لوحة المعلومات','داشبورد','ډشبورډ','Dashboard'],
+    students: ['طلبہ','الطلاب','طلبه','طالبان','Students'],
+    departments: ['شعبہ جات و درجات','الأقسام والصفوف','بخش‌ها و درجه‌ها','څانګې او درجې','Departments & Classes'],
+    teachers: ['اساتذہ و عملہ','المدرسون والموظفون','استادان و کارمندان','استادان او کارکوونکي','Teachers & Staff'],
+    attendance: ['حاضری','الحضور','حاضری','حاضري','Attendance'],
+    fees: ['فیس و مالیات','الرسوم والمالية','فیس و مالی','فیس او مالي چارې','Fees & Finance'],
+    hifz: ['حفظ کا ریکارڈ','سجل الحفظ','سوابق حفظ','د حفظ ریکارډ','Hifz Record'],
+    exams: ['امتحانات و نتائج','الاختبارات والنتائج','امتحانات و نتایج','ازموینې او پایلې','Exams & Results'],
+    library: ['کتب خانہ','المكتبة','کتابخانه','کتابتون','Library'],
+    hostel: ['دار الاقامہ','السكن الطلابي','لیلیه','لیلیه','Hostel'],
+    users: ['لاگ اِن اکاؤنٹس','حسابات الدخول','حساب‌های ورود','د ننوتلو حسابونه','Login Accounts'],
+    settings: ['ادارہ و بیک اپ','المؤسسة والنسخ الاحتياطي','ادارہ و نسخه پشتیبان','اداره او بیک اپ','Institution & Backup'],
+    account: ['میرا اکاؤنٹ','حسابي','حساب من','زما حساب','My Account'],
+    // departments & classes
+    dept: ['شعبہ','القسم','بخش','څانګه','Department'],
+    cls: ['درجہ','الصف','درجه','درجه','Class'],
+    d_dars: ['درس نظامی','الدرس النظامي','درس نظامی','درس نظامي','Dars-e-Nizami'],
+    d_hifz: ['حفظ القرآن','تحفيظ القرآن','حفظ قرآن','د قرآن حفظ','Hifz-ul-Quran'],
+    d_nazra: ['ناظرہ قرآن','تلاوة القرآن نظراً','ناظرہ قرآن','د قرآن ناظره','Nazra Quran'],
+    d_tajweed: ['تجوید و قراءت','التجويد والقراءات','تجوید و قرائت','تجوید او قرائت','Tajweed & Qiraat'],
+    d_takhassus: ['تخصص','التخصص','تخصص','تخصص','Specialisation'],
+    c_id1: ['اعدادیہ اول','الإعدادية الأولى','اعدادیه اول','لومړۍ اعدادیه','I‘dadiyah 1'],
+    c_id2: ['اعدادیہ دوم','الإعدادية الثانية','اعدادیه دوم','دویمه اعدادیه','I‘dadiyah 2'],
+    c_id3: ['اعدادیہ سوم','الإعدادية الثالثة','اعدادیه سوم','درېیمه اعدادیه','I‘dadiyah 3'],
+    c_d1: ['درجہ اولیٰ','السنة الأولى','درجه اولی','اوله درجه','Darja 1 (Ula)'],
+    c_d2: ['درجہ ثانیہ','السنة الثانية','درجه ثانیه','دویمه درجه','Darja 2 (Thaniyah)'],
+    c_d3: ['درجہ ثالثہ','السنة الثالثة','درجه ثالثه','درېیمه درجه','Darja 3 (Thalithah)'],
+    c_d4: ['درجہ رابعہ','السنة الرابعة','درجه رابعه','څلورمه درجه','Darja 4 (Rabi‘ah)'],
+    c_d5: ['درجہ خامسہ','السنة الخامسة','درجه خامسه','پنځمه درجه','Darja 5 (Khamisah)'],
+    c_d6: ['درجہ سادسہ','السنة السادسة','درجه سادسه','شپږمه درجه','Darja 6 (Sadisah)'],
+    c_d7: ['درجہ سابعہ (موقوف علیہ)','السنة السابعة (الموقوف عليه)','درجه سابعه (موقوف علیه)','اوومه درجه (موقوف علیه)','Darja 7 (Mawquf Alayh)'],
+    c_dora: ['دورۂ حدیث شریف','دورة الحديث الشريف','دورهٔ حدیث شریف','دورهٔ حدیث شریف','Dawra-e-Hadith'],
+    c_hifz: ['حفظ','الحفظ','حفظ','حفظ','Hifz'],
+    c_nazra: ['ناظرہ','النظر','ناظرہ','ناظره','Nazra'],
+    c_tajweed: ['تجوید','التجويد','تجوید','تجوید','Tajweed'],
+    c_takh1: ['تخصص سال اول','التخصص - السنة الأولى','تخصص سال اول','د تخصص لومړی کال','Specialisation year 1'],
+    c_takh2: ['تخصص سال دوم','التخصص - السنة الثانية','تخصص سال دوم','د تخصص دویم کال','Specialisation year 2'],
+    new_dept: ['نیا شعبہ','قسم جديد','بخش جدید','نوې څانګه','New department'],
+    new_class: ['نیا درجہ','صف جديد','درجه جدید','نوې درجه','New class'],
+    head: ['ذمہ دار','المسؤول','مسئول','مسؤل','In charge'],
+    // common
+    add: ['شامل کریں','إضافة','افزودن','اضافه کول','Add'],
+    save: ['محفوظ کریں','حفظ','ذخیره','خوندي کول','Save'],
+    cancel: ['منسوخ','إلغاء','لغو','لغوه','Cancel'],
+    edit: ['ترمیم','تعديل','ویرایش','سمون','Edit'],
+    del: ['حذف','حذف','حذف','ړنګول','Delete'],
+    print: ['پرنٹ','طباعة','چاپ','چاپ','Print'],
+    csv: ['CSV ایکسپورٹ','تصدير CSV','خروجی CSV','CSV صادرول','Export CSV'],
+    search: ['تلاش کریں','بحث','جستجو','لټون','Search'],
+    all: ['سب','الكل','همه','ټول','All'],
+    name: ['نام','الاسم','نام','نوم','Name'],
+    father: ['ولدیت','اسم الأب','نام پدر','د پلار نوم','Father’s name'],
+    id_no: ['نمبر','الرقم','شماره','شمېره','No.'],
+    date: ['تاریخ','التاريخ','تاریخ','نېټه','Date'],
+    month: ['مہینہ','الشهر','ماه','میاشت','Month'],
+    amount: ['رقم','المبلغ','مبلغ','مبلغ','Amount'],
+    total: ['کل','المجموع','مجموع','ټول ټال','Total'],
+    empty: ['ابھی کوئی ریکارڈ نہیں','لا توجد سجلات بعد','هنوز سابقه‌ای نیست','تر اوسه ریکارډ نشته','No records yet'],
+    saved: ['محفوظ ہو گیا','تم الحفظ','ذخیره شد','خوندي شو','Saved'],
+    deleted: ['حذف ہو گیا','تم الحذف','حذف شد','ړنګ شو','Deleted'],
+    confirm_del: ['کیا آپ واقعی حذف کرنا چاہتے ہیں؟','هل تريد الحذف فعلاً؟','آیا واقعاً می‌خواهید حذف کنید؟','ایا رښتیا یې ړنګول غواړئ؟','Do you really want to delete this?'],
+    in_use: ['اس میں طلبہ موجود ہیں، حذف نہیں ہو سکتا','فيه طلاب ولا يمكن حذفه','طلبه دارد و حذف نمی‌شود','طالبان پکې شته، نه ړنګېږي','It has students and cannot be deleted'],
+    save_failed: ['محفوظ نہیں ہو سکا','تعذّر الحفظ','ذخیره نشد','خوندي نه شو','Could not save'],
+    // dashboard
+    total_students: ['کل طلبہ','مجموع الطلاب','مجموع طلبه','ټول طالبان','Total students'],
+    present_today: ['آج حاضر','الحاضرون اليوم','حاضرین امروز','نن حاضر','Present today'],
+    month_income: ['اس مہینے کی وصولی','تحصيل هذا الشهر','عواید این ماه','د دې میاشتې راټولونه','Collected this month'],
+    arrears: ['کل بقایا','إجمالي المتأخرات','مجموع باقیات','ټول پاتې','Total outstanding'],
+    by_dept: ['شعبہ وار طلبہ','الطلاب حسب القسم','طلبه بر اساس بخش','طالبان د څانګې له مخې','Students by department'],
+    // attendance & fees
+    present: ['حاضر','حاضر','حاضر','حاضر','Present'],
+    absent: ['غیر حاضر','غائب','غیرحاضر','غیر حاضر','Absent'],
+    leave: ['رخصت','إجازة','رخصتی','رخصت','Leave'],
+    status: ['کیفیت','الحالة','وضعیت','حالت','Status'],
+    fee_month: ['ماہانہ فیس','الرسوم الشهرية','فیس ماهانه','میاشتنی فیس','Monthly fee'],
+    balance: ['بقایا','المتبقي','باقی','پاتې','Balance'],
+    receipt: ['فیس رسید','إيصال الرسوم','رسید فیس','د فیس رسید','Fee receipt'],
+    receipt_no: ['رسید نمبر','رقم الإيصال','شماره رسید','د رسید شمېره','Receipt no.'],
+    issue_receipt: ['رسید جاری کریں','إصدار إيصال','صدور رسید','رسید جاري کړئ','Issue receipt'],
+    signature: ['دستخط','التوقيع','امضا','لاسلیک','Signature'],
+    back: ['واپس','رجوع','بازگشت','شاته','Back'],
+    // hifz & exams
+    student: ['طالب علم','الطالب','متعلم','طالب','Student'],
+    sabaq: ['سبق','الدرس الجديد','سبق','سبق','New lesson (Sabaq)'],
+    sabqi: ['سبقی','المراجعة القريبة','سبقی','سبقي','Recent revision (Sabqi)'],
+    manzil: ['منزل','المراجعة البعيدة','منزل','منزل','Old revision (Manzil)'],
+    grade: ['درجۂ کامیابی','التقدير','درجه موفقیت','د بریا درجه','Grade'],
+    g_mumtaz: ['ممتاز','ممتاز','ممتاز','ممتاز','Excellent'],
+    g_jj: ['جید جداً','جيد جداً','جید جداً','جید جداً','Very good'],
+    g_j: ['جید','جيد','جید','جید','Good'],
+    g_maqbool: ['مقبول','مقبول','مقبول','مقبول','Pass'],
+    g_weak: ['کمزور','ضعيف','ضعیف','کمزوری','Weak'],
+    exam_name: ['امتحان','الاختبار','امتحان','ازموینه','Exam'],
+    subject: ['مضمون / کتاب','المادة / الكتاب','مضمون / کتاب','مضمون / کتاب','Subject / Book'],
+    written: ['تحریری','تحريري','تحریری','تحریري','Written'],
+    oral: ['تقریری','شفهي','تقریری','تقریري','Oral'],
+    result_card: ['نتیجہ کارڈ','كشف الدرجات','اطلاعنامه نتایج','د پایلو کارت','Result card'],
+    // library & hostel
+    book: ['کتاب کا نام','اسم الكتاب','نام کتاب','د کتاب نوم','Book title'],
+    author: ['مصنف','المؤلف','مؤلف','مؤلف','Author'],
+    category: ['زمرہ','التصنيف','دسته','ډله','Category'],
+    copies: ['کل نسخے','عدد النسخ','تعداد نسخه‌ها','د نسخو شمېر','Copies'],
+    available: ['دستیاب','المتوفر','موجود','شته','Available'],
+    issue: ['جاری','إعارة','امانت دادن','ورکول','Issue'],
+    give_back: ['واپسی','إرجاع','پس گرفتن','بېرته اخیستل','Return'],
+    room: ['کمرہ','الغرفة','اتاق','خونه','Room'],
+    capacity: ['گنجائش','السعة','ظرفیت','ظرفیت','Capacity'],
+    occupied: ['مقیم طلبہ','المقيمون','طلبه مقیم','اوسېدونکي طالبان','Occupied'],
+    warden: ['نگرانِ کمرہ','مشرف الغرفة','نگران اتاق','د خونې څارونکی','Warden'],
+    salary: ['تنخواہ','الراتب','معاش','معاش','Salary'],
+    designation: ['منصب','المنصب','سمت','منصب','Designation'],
+    classes_assigned: ['ذمے کے درجات (صرف استاد کے لیے)','الصفوف المسندة (للمدرّس فقط)','درجه‌های سپرده‌شده (فقط برای استاد)','سپارل شوې درجې (یوازې استاد ته)','Assigned classes (teachers only)'],
+    // settings
+    inst_info: ['ادارے کی معلومات','بيانات المؤسسة','معلومات ادارہ','د ادارې معلومات','Institution details'],
+    backup: ['بیک اپ ڈاؤن لوڈ','تنزيل نسخة احتياطية','دانلود نسخه پشتیبان','بیک اپ ښکته کړئ','Download backup'],
+    restore: ['بیک اپ سے واپس لائیں','استعادة من نسخة','بازیابی از نسخه','له بیک اپ څخه راګرځول','Restore backup'],
+    confirm_restore: ['موجودہ ریکارڈ مٹ کر بیک اپ آ جائے گا۔ کیا آپ کو یقین ہے؟','ستحل النسخة محل السجلات الحالية. هل أنت متأكد؟','سوابق فعلی با نسخه پشتیبان عوض می‌شود. مطمئن هستید؟','اوسني ریکارډونه به په بیک اپ بدل شي. ډاډه یاست؟','Current records will be replaced by the backup. Are you sure?'],
+    bad_backup: ['یہ درست بیک اپ فائل نہیں','ملف النسخة غير صالح','فایل پشتیبان درست نیست','دا سم بیک اپ فایل نه دی','Not a valid backup file']
+};
 
-    <!-- App Wrapper -->
-    <div class="flex flex-1 min-h-screen overflow-x-hidden">
+/* =========================================================
+   2. DATA
+   ========================================================= */
+const DB_KEY = 'madrasa_numan_db_v1';   // unchanged so older records are kept
+const BUILTIN = {
+    dars: ['c_id1','c_id2','c_id3','c_d1','c_d2','c_d3','c_d4','c_d5','c_d6','c_d7','c_dora'],
+    hifz: ['c_hifz'], nazra: ['c_nazra'], tajweed: ['c_tajweed'], takhassus: ['c_takh1','c_takh2']
+};
+const GRADES = ['g_mumtaz','g_jj','g_j','g_maqbool','g_weak'];
+const ROLES = ['mohtamim','nazim','nigran','ustad'];
+const LISTS = ['departments','students','teachers','hifz','fees','exams','books','hostel','users'];
+const OLD_GRADES = { 'ممتاز':'g_mumtaz', 'جید جداً':'g_jj', 'جید':'g_j', 'مقبول':'g_maqbool', 'کمزور':'g_weak' };
+const OLD_CLASSES = { 'درجہ اولیٰ':'c_d1', 'درجہ رابعہ':'c_d4', 'تجوید کورس':'c_tajweed' };
 
-        <!-- Sidebar Navigation -->
-        <aside id="sidebar" class="no-print islamic-pattern text-white w-64 flex-shrink-0 fixed inset-y-0 z-40 transform transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 flex flex-col shadow-xl">
-            <!-- Brand Header -->
-            <div class="p-4 border-b border-emerald-700/60 flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950 shadow-lg flex-shrink-0">
-                    <i class="fa-solid fa-mosque text-xl"></i>
-                </div>
-                <div class="min-w-0">
-                    <h1 id="brand-title" class="font-bold text-base leading-tight text-gold-400 truncate">مدرسہ نعمان بن ثابتؒ</h1>
-                    <p id="brand-sub" class="text-[11px] text-emerald-100/80 truncate">MADRASA NU'MAN BIN THABIT (RA)</p>
-                </div>
+const builtinDepartments = () => Object.keys(BUILTIN).map(k => ({ id: k, key: k, classes: [...BUILTIN[k]], head: '' }));
+const emptyDB = () => ({ v: 2, lang: 'ur', inst: { name: '', address: '', phone: '', logo: '' }, users: [], recovery: null,
+    departments: builtinDepartments(), students: [], teachers: [], attendance: {}, hifz: [], fees: [], exams: [], books: [], hostel: [], studentSeq: 0, seq: 0 });
+
+// Bring records saved by the first version of the app up to this format
+function migrate(db) {
+    if (db.v === 2) return db;
+    const out = Object.assign(emptyDB(), db, { v: 2 });
+    out.inst = db.inst || emptyDB().inst;
+    out.users = db.users || [];
+    const ids = { DARS: 'dars', HIFZ: 'hifz', NAZRA: 'nazra', TAJWEED: 'tajweed', TAKHASSUS: 'takhassus' };
+    const departments = builtinDepartments();
+    (db.departments || []).forEach(d => {
+        const known = departments.find(x => x.id === ids[d.id]);
+        if (known) known.head = d.head || '';
+        else departments.push({ id: d.id, name: d.name, classes: [], head: d.head || '' });
+    });
+    out.departments = departments;
+    out.students = (db.students || []).map(s => {
+        const dept = ids[s.dept] || s.dept;
+        const cls = OLD_CLASSES[s.cls] || s.cls;
+        const d = departments.find(x => x.id === dept);
+        if (d && cls && !d.classes.includes(cls)) d.classes.push(cls);
+        return { ...s, dept, cls, startMonth: s.startMonth || '2026-12' };
+    });
+    out.teachers = (db.teachers || []).map(x => ({ ...x, dept: ids[x.dept] || x.dept }));
+    out.hifz = (db.hifz || []).map(h => ({ ...h, grade: OLD_GRADES[h.grade] || h.grade }));
+    out.exams = (db.exams || []).map((e, i) => ({ id: e.id || `EX-${i}`, ...e, grade: OLD_GRADES[e.grade] || e.grade }));
+    out.fees = (db.fees || []).map(f => {
+        const d = new Date(`1 ${f.month}`);
+        return { ...f, month: /^\d{4}-\d{2}$/.test(f.month) || isNaN(d) ? f.month : monthKey(d) };
+    });
+    out.books = db.books || [];
+    out.hostel = (db.hostel || []).map((r, i) => ({ id: r.id || `RM-${i}`, ...r }));
+    out.studentSeq = Math.max(db.studentSeq || 0, 0, ...out.students.map(s => Number(String(s.id).split('-').pop()) || 0));
+    return out;
+}
+
+const pad = n => String(n).padStart(2, '0');
+const monthKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+const today = () => `${monthKey()}-${pad(new Date().getDate())}`;
+
+let DB = null;          // null until the institution is set up
+let legacy = null;      // records from the first version, waiting for setup
+try {
+    const stored = JSON.parse(localStorage.getItem(DB_KEY));
+    if (stored && stored.v === 2) DB = stored; else if (stored) legacy = stored;
+} catch (e) { /* unreadable storage: show setup */ }
+
+function saveDB() {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); return true; }
+    catch (e) { toast(t('save_failed'), true); return false; }
+}
+const newId = prefix => `${prefix}-${++DB.seq}-${Date.now().toString(36)}`;
+
+/* =========================================================
+   3. HELPERS
+   ========================================================= */
+let lang = DB?.lang || 'ur';
+const t = k => T[k] ? T[k][LANGS.findIndex(l => l[0] === lang)] : k;
+const esc = v => String(v ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`);
+const findDept = id => DB.departments.find(d => d.id === id);
+const deptName = id => { const d = findDept(id); return d ? (d.key ? t('d_' + d.key) : esc(d.name)) : esc(id); };
+const clsName = c => Object.hasOwn(T, c) && c.startsWith('c_') ? t(c) : esc(c);
+const findStudent = id => DB.students.find(s => s.id === id);
+const studentName = id => esc(findStudent(id)?.name ?? id);
+
+function monthName(key) {
+    const [y, m] = String(key).split('-').map(Number);
+    if (!m) return esc(key);
+    const locale = { ur: 'ur-PK', ar: 'ar', fa: 'fa-AF', ps: 'ps-AF', en: 'en-GB' }[lang];
+    return new Date(y, m - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric', calendar: 'gregory', numberingSystem: 'latn' });
+}
+function getBalance(s) {
+    const [y, m] = String(s.startMonth || monthKey()).split('-').map(Number);
+    const now = new Date();
+    const months = Math.max(1, (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1);
+    return Math.max(0, Number(s.fee || 0) * months - Number(s.paid || 0));
+}
+function toast(message, isError) {
+    const el = document.createElement('div');
+    el.className = `px-4 py-2 rounded-xl text-sm font-bold text-white shadow-lg ${isError ? 'bg-red-700' : 'bg-emerald-900'}`;
+    el.textContent = message;
+    document.getElementById('toast').appendChild(el);
+    setTimeout(() => el.remove(), 2800);
+}
+
+/* =========================================================
+   4. ACCOUNTS
+   ========================================================= */
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function makeHash(secret, salt = hex(crypto.getRandomValues(new Uint8Array(16)))) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 100000, salt: new TextEncoder().encode(salt) }, key, 256);
+    return { salt, hash: hex(bits) };
+}
+const matches = async (secret, record) => !!record && (await makeHash(secret, record.salt)).hash === record.hash;
+const cleanUser = v => String(v || '').trim().toLowerCase();
+
+const PAGES = {
+    mohtamim: ['dashboard','students','departments','teachers','attendance','fees','hifz','exams','library','hostel','users','settings','account'],
+    nazim:    ['dashboard','students','departments','teachers','attendance','fees','hifz','exams','library','hostel','account'],
+    nigran:   ['dashboard','students','attendance','hifz','hostel','account'],
+    ustad:    ['dashboard','students','attendance','hifz','exams','account']
+};
+const EDIT = {
+    mohtamim: ['students','departments','teachers','attendance','fees','hifz','exams','library','hostel','users','settings'],
+    nazim:    ['students','departments','teachers','attendance','fees','hifz','exams','library','hostel'],
+    nigran:   ['attendance','hostel'],
+    ustad:    ['attendance','hifz','exams']
+};
+let user = null;
+const can = area => !!user && EDIT[user.role].includes(area);
+const isOffice = () => ['mohtamim','nazim'].includes(user.role);
+// Teachers only see the classes assigned to them
+const myStudents = () => user.role !== 'ustad' ? DB.students
+    : DB.students.filter(s => (user.classes || []).includes(`${s.dept}|${s.cls}`));
+
+function setSession(u) {
+    user = u;
+    try { u ? sessionStorage.setItem('uid', u.id) : sessionStorage.removeItem('uid'); } catch (e) {}
+}
+
+/* =========================================================
+   5. LAYOUT
+   ========================================================= */
+let page = 'dashboard';
+let view = {};          // per-page state: editing id, chosen date, receipt…
+let chart = null;
+const ICONS = { dashboard:'fa-chart-pie', students:'fa-user-graduate', departments:'fa-sitemap', teachers:'fa-chalkboard-user',
+    attendance:'fa-calendar-check', fees:'fa-receipt', hifz:'fa-book-quran', exams:'fa-award', library:'fa-book',
+    hostel:'fa-bed', users:'fa-users-gear', settings:'fa-school', account:'fa-circle-user' };
+
+const langSelect = () => `<select data-change="lang" class="field !w-auto text-slate-800" aria-label="${t('language')}">
+    ${LANGS.map(([k, n]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+const logoImg = (cls = 'w-16 h-16') => DB?.inst.logo ? `<img src="${esc(DB.inst.logo)}" alt="" class="${cls} object-contain">` : '';
+
+function letterhead(title) {
+    return `<div class="flex items-center justify-between gap-3 border-b-4 border-double border-emerald-900 pb-3 mb-4">
+        <div class="w-16 shrink-0">${logoImg()}</div>
+        <div class="text-center grow">
+            <h1 dir="auto" class="text-xl sm:text-2xl font-bold text-emerald-950">${esc(DB.inst.name)}</h1>
+            <p class="text-xs text-slate-600">${esc([DB.inst.address, DB.inst.phone].filter(Boolean).join(' • '))}</p>
+            <p class="text-sm font-bold text-emerald-800 mt-1">${title}</p>
+        </div>
+        <div class="w-16 shrink-0 text-xs text-slate-500 text-end whitespace-nowrap" dir="ltr">${today()}</div>
+    </div>`;
+}
+
+function render() {
+    lang = DB?.lang || lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.body.className = `bg-slate-50 text-slate-800 min-h-screen lang-${lang}`;
+    document.title = DB?.inst.name || t('app_name');
+    if (chart) { chart.destroy(); chart = null; }
+    const root = document.getElementById('root');
+    if (!DB || !DB.users.length) return root.innerHTML = setupScreen();
+    if (!user) return root.innerHTML = loginScreen();
+    if (!PAGES[user.role].includes(page)) page = 'dashboard';
+
+    const title = view.title || t(page);
+    root.innerHTML = `<div id="shell" class="flex min-h-screen">
+        <div id="shade" data-act="menu" class="no-print hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
+        <aside id="sidebar" class="no-print hidden lg:flex fixed lg:static inset-y-0 start-0 z-40 w-64 shrink-0 flex-col islamic-pattern text-white overflow-y-auto">
+            <div class="p-4 text-center border-b border-white/10">
+                <div class="flex justify-center mb-2">${logoImg('w-16 h-16 bg-white rounded-xl')}</div>
+                <div class="font-bold text-gold-400">${esc(DB.inst.name)}</div>
+                <div class="text-xs mt-1">${esc(user.name)} — ${t('r_' + user.role)}</div>
             </div>
-
-            <!-- Offline Status Pill -->
-            <div class="px-4 py-2 bg-emerald-950/50 border-b border-emerald-800/50 flex items-center justify-between text-xs">
-                <span class="flex items-center gap-1.5 text-emerald-200">
-                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                    <span data-i18n="offline_ready">آف لائن موڈ فعال</span>
-                </span>
-                <span class="text-gold-400 font-mono text-[10px]">LOCAL DB</span>
-            </div>
-
-            <!-- Navigation Links -->
-            <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-1" id="nav-menu">
-                <button onclick="navigate('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-white bg-emerald-800">
-                    <i class="fa-solid fa-chart-pie w-5 text-gold-400"></i>
-                    <span data-i18n="nav_dashboard">ڈیش بورڈ</span>
-                </button>
-                <button onclick="navigate('students')" data-page="students" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-user-graduate w-5 text-gold-400"></i>
-                    <span data-i18n="nav_students">طلبہ کا انتظام</span>
-                </button>
-                <button onclick="navigate('departments')" data-page="departments" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-layer-group w-5 text-gold-400"></i>
-                    <span data-i18n="nav_departments">شعبہ جات</span>
-                </button>
-                <button onclick="navigate('teachers')" data-page="teachers" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-chalkboard-user w-5 text-gold-400"></i>
-                    <span data-i18n="nav_teachers">اساتذہ و عملہ</span>
-                </button>
-                <button onclick="navigate('attendance')" data-page="attendance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-clipboard-user w-5 text-gold-400"></i>
-                    <span data-i18n="nav_attendance">روزانہ حاضری</span>
-                </button>
-                <button onclick="navigate('fees')" data-page="fees" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-coins w-5 text-gold-400"></i>
-                    <span data-i18n="nav_fees">فیس و مالیات</span>
-                </button>
-                <button onclick="navigate('hifz')" data-page="hifz" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-book-quran w-5 text-gold-400"></i>
-                    <span data-i18n="nav_hifz">حفظ ٹریکنگ</span>
-                </button>
-                <button onclick="navigate('exams')" data-page="exams" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-award w-5 text-gold-400"></i>
-                    <span data-i18n="nav_exams">امتحانات و نتائج</span>
-                </button>
-                <button onclick="navigate('library')" data-page="library" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-book w-5 text-gold-400"></i>
-                    <span data-i18n="nav_library">کتب خانہ (لائبریری)</span>
-                </button>
-                <button onclick="navigate('hostel')" data-page="hostel" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-bed w-5 text-gold-400"></i>
-                    <span data-i18n="nav_hostel">دارالاقامہ (ہاسٹل)</span>
-                </button>
-                <button onclick="navigate('settings')" data-page="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition hover:bg-emerald-800/80 text-emerald-100">
-                    <i class="fa-solid fa-database w-5 text-gold-400"></i>
-                    <span data-i18n="nav_settings">بیک اپ و ترتیبات</span>
-                </button>
+            <nav class="p-3 space-y-1 grow">
+                ${PAGES[user.role].map(p => `<button data-act="nav" data-id="${p}" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm ${p === page ? 'bg-gold-500 text-emerald-950 font-bold' : 'hover:bg-emerald-800'}"><i class="fa-solid ${ICONS[p]} w-5"></i>${t(p)}</button>`).join('')}
+                <button data-act="logout" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm hover:bg-emerald-800"><i class="fa-solid fa-right-from-bracket w-5"></i>${t('logout')}</button>
             </nav>
-
-            <!-- User Role Badge -->
-            <div class="p-3 border-t border-emerald-700/60 bg-emerald-950/40 text-xs flex items-center gap-2">
-                <div class="w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                    <div class="font-semibold text-white">Super Admin / مہتمم</div>
-                    <div class="text-emerald-300 text-[10px]" id="current-date-sidebar"></div>
-                </div>
-            </div>
         </aside>
-
-        <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col min-w-0">
-
-            <!-- Top Header Bar -->
-            <header class="no-print bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-emerald-900 hover:bg-emerald-50">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                    <h2 id="page-title" class="text-lg sm:text-xl font-bold text-emerald-900">ڈیش بورڈ</h2>
-                </div>
-
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Language Switcher -->
-                    <select id="lang-switcher" onchange="changeLanguage(this.value)" class="text-xs sm:text-sm border border-emerald-200 bg-emerald-50 text-emerald-900 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
-                        <option value="ur">اردو (UR)</option>
-                        <option value="ar">العربية (AR)</option>
-                        <option value="ps">پښتو (PS)</option>
-                        <option value="en">English (EN)</option>
-                    </select>
-                    <button onclick="window.print()" class="hidden sm:flex items-center gap-1.5 text-xs bg-emerald-900 text-white px-3 py-1.5 rounded-lg hover:bg-emerald-800 transition">
-                        <i class="fa-solid fa-print"></i>
-                        <span data-i18n="btn_print">پرنٹ</span>
-                    </button>
+        <div id="main-wrap" class="grow min-w-0 flex flex-col">
+            <header class="no-print flex items-center justify-between gap-2 bg-white border-b px-3 py-2">
+                <button data-act="menu" class="btn btn-soft lg:invisible" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="flex gap-2 items-center">
+                    <button data-act="print" class="btn btn-gold"><i class="fa-solid fa-print"></i>${t('print')}</button>
+                    ${langSelect()}
                 </div>
             </header>
-
-            <!-- Dynamic Page Content -->
-            <main id="app-content" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto print-full">
-                <!-- Rendered via JavaScript -->
+            <main class="p-3 sm:p-6 grow">
+                <table class="sheet"><thead><tr><td>${letterhead(title)}</td></tr></thead>
+                <tbody><tr><td><div id="content">${(view.receipt ? receiptDoc : view.card ? resultDoc : RENDER[page])()}</div></td></tr></tbody></table>
             </main>
         </div>
-    </div>
+    </div>`;
+    if (page === 'dashboard') drawChart();
+    if (page === 'students' && !view.card) filterStudents();
+}
 
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden no-print"></div>
+function setupScreen() {
+    return `<div class="min-h-screen islamic-pattern flex items-start justify-center p-4">
+        <form data-form="setup" class="card w-full max-w-md space-y-3 mt-4">
+            <div class="flex justify-between items-center gap-2"><h2 class="font-bold text-lg text-emerald-900">${t('setup_title')}</h2>${langSelect()}</div>
+            <label class="block text-sm">${t('inst_name')}<input name="inst" required class="field"></label>
+            <label class="block text-sm">${t('address')}<input name="address" class="field"></label>
+            <label class="block text-sm">${t('phone')}<input name="phone" class="field" dir="ltr"></label>
+            <label class="block text-sm">${t('logo')}<input name="logo" type="file" accept="image/*" class="field"></label>
+            <h3 class="font-bold text-emerald-900 pt-2">${t('mohtamim_account')}</h3>
+            <label class="block text-sm">${t('full_name')}<input name="name" required class="field"></label>
+            <label class="block text-sm">${t('username')}<input name="username" required class="field" dir="ltr" autocapitalize="none"></label>
+            <label class="block text-sm">${t('password')}<input name="password" type="password" required minlength="6" class="field" dir="ltr"></label>
+            ${legacy ? `<label class="flex gap-2 text-sm"><input type="checkbox" name="keep" checked>${t('keep_old')}</label>` : ''}
+            <button class="btn btn-main w-full">${t('start')}</button>
+            <label class="btn btn-soft w-full">${t('restore')}<input type="file" data-change="restore" class="hidden"></label>
+        </form>
+    </div>`;
+}
 
-    <!-- Application Logic & Offline Storage Engine -->
-    <script>
-        /* =========================================================
-           1. MULTILINGUAL DICTIONARY (URDU, ARABIC, PASHTO, ENGLISH)
-           ========================================================= */
-        const i18n = {
-            ur: {
-                dir: 'rtl',
-                brand_title: 'مدرسہ نعمان بن ثابتؒ',
-                offline_ready: 'آف لائن موڈ فعال',
-                nav_dashboard: 'ڈیش بورڈ',
-                nav_students: 'طلبہ کا انتظام',
-                nav_departments: 'شعبہ جات',
-                nav_teachers: 'اساتذہ و عملہ',
-                nav_attendance: 'روزانہ حاضری',
-                nav_fees: 'فیس و مالیات',
-                nav_hifz: 'حفظ ٹریکنگ',
-                nav_exams: 'امتحانات و نتائج',
-                nav_library: 'کتب خانہ (لائبریری)',
-                nav_hostel: 'دارالاقامہ (ہاسٹل)',
-                nav_settings: 'بیک اپ و ترتیبات',
-                btn_print: 'پرنٹ',
-                btn_add: 'نیا اندراج کریں',
-                btn_save: 'محفوظ کریں',
-                btn_export_csv: 'CSV ایکسپورٹ',
-                stat_total_students: 'کل طلبہ',
-                stat_teachers: 'کل اساتذہ',
-                stat_attendance: 'آج کی حاضری',
-                stat_fees: 'ماہانہ وصولی',
-                stat_outstanding: 'بقایا جات',
-                search_placeholder: 'نام، شناختی نمبر یا والد کے نام سے تلاش کریں...',
-                all_depts: 'تمام شعبہ جات',
-                student_added: 'طالب علم کا اندراج کامیابی سے محفوظ ہو گیا۔',
-                attendance_saved: 'حاضری کامیابی سے محفوظ ہو گئی۔',
-                fee_saved: 'فیس کی رسید محفوظ ہو گئی۔',
-                hifz_saved: 'حفظ کا روزانہ ریکارڈ محفوظ ہو گیا۔'
-            },
-            ar: {
-                dir: 'rtl',
-                brand_title: 'مدرسة نعمان بن ثابت رحمه الله',
-                offline_ready: 'الوضع غير المتصل نشط',
-                nav_dashboard: 'لوحة التحكم',
-                nav_students: 'إدارة الطلاب',
-                nav_departments: 'الأقسام العلمية',
-                nav_teachers: 'المعلمون والموظفون',
-                nav_attendance: 'الحضور اليومي',
-                nav_fees: 'الرسوم والمالية',
-                nav_hifz: 'متابعة الحفظ',
-                nav_exams: 'الاختبارات والنتائج',
-                nav_library: 'المكتبة',
-                nav_hostel: 'السكن الداخلي',
-                nav_settings: 'النسخ الاحتياطي',
-                btn_print: 'طباعة',
-                btn_add: 'إضافة جديد',
-                btn_save: 'حفظ',
-                btn_export_csv: 'تصدير CSV',
-                stat_total_students: 'إجمالي الطلاب',
-                stat_teachers: 'إجمالي المعلمين',
-                stat_attendance: 'حضور اليوم',
-                stat_fees: 'الرسوم الشهرية',
-                stat_outstanding: 'المتأخرات',
-                search_placeholder: 'البحث بالاسم أو الرقم...',
-                all_depts: 'جميع الأقسام',
-                student_added: 'تم حفظ بيانات الطالب بنجاح.',
-                attendance_saved: 'تم حفظ الحضور بنجاح.',
-                fee_saved: 'تم حفظ إيصال الرسوم.',
-                hifz_saved: 'تم حفظ سجل الحفظ اليومي.'
-            },
-            ps: {
-                dir: 'rtl',
-                brand_title: 'مدرسه نعمان بن ثابت رحمه الله',
-                offline_ready: 'آفلاین حالت فعال دی',
-                nav_dashboard: 'ډیشبورډ',
-                nav_students: 'د زده کونکو مدیریت',
-                nav_departments: 'تعلیمي څانګې',
-                nav_teachers: 'استادان او کارکوونکي',
-                nav_attendance: 'ورځنۍ حاضري',
-                nav_fees: 'فیس او مالیات',
-                nav_hifz: 'د حفظ څارنه',
-                nav_exams: 'ازموینې او پایلې',
-                nav_library: 'کتابتون',
-                nav_hostel: 'لیلیه (هاسټل)',
-                nav_settings: 'بیک اپ او ترتیبات',
-                btn_print: 'چاپ',
-                btn_add: 'نوی ثبت',
-                btn_save: 'خوندي کول',
-                btn_export_csv: 'CSV صادرول',
-                stat_total_students: 'ټول زده کونکي',
-                stat_teachers: 'ټول استادان',
-                stat_attendance: 'د نن حاضري',
-                stat_fees: 'میاشتنۍ راټولونه',
-                stat_outstanding: 'پاتې فیسونه',
-                search_placeholder: 'د نوم یا شمیرې له مخې لټون...',
-                all_depts: 'ټولې څانګې',
-                student_added: 'د زده کونکي معلومات په بریالیتوب سره خوندي شول.',
-                attendance_saved: 'حاضري خوندي شوه.',
-                fee_saved: 'د فیس رسید خوندي شو.',
-                hifz_saved: 'د حفظ ورځنی راپور خوندي شو.'
-            },
-            en: {
-                dir: 'ltr',
-                brand_title: "Madrasa Nu'man bin Thabit",
-                offline_ready: 'Offline Mode Active',
-                nav_dashboard: 'Dashboard',
-                nav_students: 'Student Management',
-                nav_departments: 'Departments',
-                nav_teachers: 'Teachers & Staff',
-                nav_attendance: 'Daily Attendance',
-                nav_fees: 'Fees & Finance',
-                nav_hifz: 'Hifz Tracking',
-                nav_exams: 'Exams & Results',
-                nav_library: 'Library',
-                nav_hostel: 'Hostel',
-                nav_settings: 'Backup & Settings',
-                btn_print: 'Print',
-                btn_add: 'Add New',
-                btn_save: 'Save Record',
-                btn_export_csv: 'Export CSV',
-                stat_total_students: 'Total Students',
-                stat_teachers: 'Total Teachers',
-                stat_attendance: "Today's Attendance",
-                stat_fees: 'Monthly Collection',
-                stat_outstanding: 'Outstanding Fees',
-                search_placeholder: 'Search by name, ID or father name...',
-                all_depts: 'All Departments',
-                student_added: 'Student registered successfully (Saved locally).',
-                attendance_saved: 'Attendance saved locally.',
-                fee_saved: 'Fee receipt recorded successfully.',
-                hifz_saved: 'Daily Hifz record saved.'
-            }
+function loginScreen() {
+    const head = `<div class="flex justify-center">${logoImg('w-24 h-24')}</div>
+        <h1 class="text-xl font-bold text-center text-emerald-950">${esc(DB.inst.name)}</h1>
+        <div class="flex justify-center">${langSelect()}</div>`;
+    let body;
+    if (view.newCode) body = `<p class="text-sm">${t('recovery_note')}</p>
+        <div class="text-center text-2xl font-bold tracking-widest bg-gold-400/30 rounded-xl p-3" dir="ltr">${view.newCode}</div>
+        <button data-act="codeDone" class="btn btn-main w-full">${t('start')}</button>`;
+    else if (view.forgot) body = `<form data-form="recover" class="space-y-3">
+        <label class="block text-sm">${t('username')}<input name="username" required class="field" dir="ltr" autocapitalize="none"></label>
+        <label class="block text-sm">${t('recovery_code')}<input name="code" required class="field" dir="ltr"></label>
+        <label class="block text-sm">${t('new_password')}<input name="password" type="password" required minlength="6" class="field" dir="ltr"></label>
+        <button class="btn btn-main w-full">${t('reset_password')}</button>
+        <button type="button" data-act="forgot" class="btn btn-soft w-full">${t('back')}</button></form>`;
+    else body = `<form data-form="login" class="space-y-3">
+        <label class="block text-sm">${t('username')}<input name="username" required class="field" dir="ltr" autocapitalize="none"></label>
+        <label class="block text-sm">${t('password')}<input name="password" type="password" required class="field" dir="ltr"></label>
+        <button class="btn btn-main w-full">${t('login')}</button>
+        <button type="button" data-act="forgot" class="w-full text-sm text-emerald-800 underline">${t('forgot')}</button></form>`;
+    return `<div class="min-h-screen islamic-pattern flex items-center justify-center p-4"><div class="card w-full max-w-sm space-y-3">${head}${body}</div></div>`;
+}
+
+/* =========================================================
+   6. PAGES
+   ========================================================= */
+const input = (name, label, attrs = '', value = '') =>
+    `<label class="block text-sm">${label}<input name="${name}" class="field" value="${esc(value)}" ${attrs}></label>`;
+const select = (name, label, options, value, attrs = '') =>
+    `<label class="block text-sm">${label}<select name="${name}" class="field" ${attrs}>${options.map(([v, text]) =>
+        `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>`;
+const form = (name, fields, button = t('add')) =>
+    `<form data-form="${name}" class="card no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-end">${fields}
+        <button class="btn btn-main">${button}</button></form>`;
+const table = (heads, rows, foot = '') => `<div class="card scroll-x overflow-x-auto"><table class="data">
+    <thead><tr>${heads.map(h => `<th ${h === '' ? 'class="no-print"' : ''}>${h}</th>`).join('')}</tr></thead>
+    <tbody ${foot}>${rows.join('') || `<tr><td colspan="${heads.length}" class="text-center text-slate-400">${t('empty')}</td></tr>`}</tbody></table></div>`;
+const row = (cells, actions) => `<tr>${cells.map(c => `<td>${c}</td>`).join('')}${actions === undefined ? '' : `<td class="no-print whitespace-nowrap">${actions}</td>`}</tr>`;
+const button = (act, id, icon, label, cls = 'btn-soft') =>
+    `<button data-act="${act}" data-id="${esc(id)}" title="${label}" aria-label="${label}" class="btn ${cls} !px-2 !py-1"><i class="fa-solid ${icon}"></i></button>`;
+const delButton = (list, id) => button('delete', `${list}:${id}`, 'fa-trash', t('del'), 'btn-red');
+const csvButton = what => `<button data-act="csv" data-id="${what}" class="btn btn-soft no-print mb-3"><i class="fa-solid fa-file-csv"></i>${t('csv')}</button>`;
+const studentOptions = () => myStudents().map(s => [s.id, `${esc(s.name)} — ${clsName(s.cls)} (${esc(s.id)})`]);
+const deptOptions = () => DB.departments.map(d => [d.id, deptName(d.id)]);
+const classOptions = dept => (findDept(dept)?.classes || []).map(c => [c, clsName(c)]);
+const allClasses = () => DB.departments.flatMap(d => d.classes.map(c => [`${d.id}|${c}`, `${deptName(d.id)} — ${clsName(c)}`]));
+const gradeOptions = () => GRADES.map(g => [g, t(g)]);
+
+const RENDER = {
+    dashboard() {
+        const list = myStudents();
+        const marks = DB.attendance[today()] || {};
+        const stats = [['total_students', list.length, 'fa-user-graduate'],
+            ['present_today', list.filter(s => marks[s.id] === 'P').length, 'fa-calendar-check']];
+        if (isOffice()) stats.push(
+            ['month_income', DB.fees.filter(f => f.date?.startsWith(monthKey())).reduce((a, f) => a + Number(f.amount || 0), 0), 'fa-receipt'],
+            ['arrears', DB.students.reduce((a, s) => a + getBalance(s), 0), 'fa-hourglass-half']);
+        return `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">${stats.map(([k, v, icon]) => `<div class="card !mb-0">
+            <i class="fa-solid ${icon} text-gold-600"></i><div class="text-2xl font-bold text-emerald-950">${v}</div><div class="text-xs text-slate-500">${t(k)}</div></div>`).join('')}</div>
+            <div class="card no-print"><h3 class="font-bold text-emerald-900 mb-2">${t('by_dept')}</h3><div style="height:260px"><canvas id="chart"></canvas></div></div>`;
+    },
+
+    students() {
+        const editing = view.edit ? findStudent(view.edit) : null;
+        const dept = view.formDept || editing?.dept || DB.departments[0]?.id;
+        const fields = can('students') ? form('student',
+            input('name', t('name'), 'required', editing?.name) + input('father', t('father'), 'required', editing?.father) +
+            select('dept', t('dept'), deptOptions(), dept, 'data-change="formDept"') +
+            select('cls', t('cls'), classOptions(dept), editing?.cls, 'required') +
+            input('phone', t('phone'), 'dir="ltr"', editing?.phone) +
+            (isOffice() ? input('fee', t('fee_month'), 'type="number" min="0" required', editing?.fee ?? 0) : ''),
+            editing ? t('save') : t('add')) : '';
+        return `${fields}
+            <div class="no-print grid grid-cols-2 gap-3 mb-3">
+                <input id="q" data-input="filter" class="field" placeholder="${t('search')}">
+                <select id="qc" data-change="filter" class="field"><option value="">${t('all')}</option>${allClasses().map(([v, n]) => `<option value="${esc(v)}">${n}</option>`).join('')}</select>
+            </div>
+            ${isOffice() ? csvButton('students') : ''}
+            ${table([t('id_no'), t('name'), t('father'), t('dept'), t('cls'), t('phone'), ...(isOffice() ? [t('fee_month'), t('balance')] : []), ''], [], 'id="student-rows"')}`;
+    },
+
+    departments() {
+        const fields = can('departments') ? form('dept', input('name', t('new_dept'), 'required') + input('head', t('head'))) +
+            form('class', select('dept', t('dept'), deptOptions()) + input('name', t('new_class'), 'required')) : '';
+        return `${fields}<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${DB.departments.map(d => `<div class="card !mb-0">
+            <div class="flex justify-between gap-2"><h3 class="font-bold text-emerald-900">${deptName(d.id)}</h3>
+            ${can('departments') && !d.key ? delButton('departments', d.id) : ''}</div>
+            <p class="text-xs text-slate-500 mb-2">${t('head')}: ${esc(d.head) || '—'}
+            ${can('departments') ? `<button data-act="head" data-id="${esc(d.id)}" class="no-print underline ms-2">${t('edit')}</button>` : ''}</p>
+            <ul class="text-sm space-y-1">${d.classes.map(c => `<li class="flex justify-between border-b py-1"><span>${clsName(c)}</span><span class="font-bold">${DB.students.filter(s => s.dept === d.id && s.cls === c).length}</span></li>`).join('')}</ul>
+        </div>`).join('')}</div>`;
+    },
+
+    teachers() {
+        const fields = can('teachers') ? form('teacher', input('name', t('name'), 'required') + input('role', t('designation'), 'required') +
+            select('dept', t('dept'), deptOptions()) + input('phone', t('phone'), 'dir="ltr"') + input('salary', t('salary'), 'type="number" min="0"')) : '';
+        return `${fields}${table([t('name'), t('designation'), t('dept'), t('phone'), t('salary'), ''],
+            DB.teachers.map(x => row([esc(x.name), esc(x.role), deptName(x.dept), `<span dir="ltr">${esc(x.phone)}</span>`, esc(x.salary)],
+                can('teachers') ? delButton('teachers', x.id) : '')))}`;
+    },
+
+    attendance() {
+        const date = view.date || today();
+        const marks = DB.attendance[date] || {};
+        const list = myStudents().filter(s => !view.class || `${s.dept}|${s.cls}` === view.class);
+        const mark = { P: ['present', 'bg-emerald-800'], A: ['absent', 'bg-red-600'], L: ['leave', 'bg-amber-500'] };
+        return `<div class="card no-print grid grid-cols-2 gap-3">
+                ${input('date', t('date'), 'type="date" data-change="date"', date)}
+                ${select('class', t('cls'), [['', t('all')], ...allClasses()], view.class || '', 'data-change="class"')}</div>
+            <p class="text-sm font-bold mb-2">${t('date')}: <span dir="ltr">${esc(date)}</span></p>
+            ${table([t('id_no'), t('name'), t('cls'), t('status')], list.map(s => row([esc(s.id), esc(s.name), clsName(s.cls),
+                `<span class="hidden print:inline">${marks[s.id] ? t(mark[marks[s.id]][0]) : ''}</span>
+                 <span class="no-print flex gap-1">${Object.entries(mark).map(([k, [name, color]]) =>
+                    `<button data-act="mark" data-id="${esc(s.id)}" data-value="${k}" class="btn !px-2 !py-1 ${marks[s.id] === k ? color + ' text-white' : 'bg-slate-100'}">${t(name)}</button>`).join('')}</span>`])))}`;
+    },
+
+    fees() {
+        return `${can('fees') ? form('fee',
+                select('studentId', t('student'), DB.students.map(s => [s.id, `${esc(s.name)} (${esc(s.id)}) — ${t('balance')}: ${getBalance(s)}`])) +
+                input('month', t('month'), 'type="month" required', monthKey()) +
+                input('amount', t('amount'), 'type="number" min="1" required'), t('issue_receipt')) : ''}
+            ${csvButton('fees')}
+            ${table([t('receipt_no'), t('student'), t('month'), t('amount'), t('date'), ''], DB.fees.map(f =>
+                row([esc(f.id), studentName(f.studentId), monthName(f.month), esc(f.amount), `<span dir="ltr">${esc(f.date)}</span>`],
+                    button('receipt', f.id, 'fa-file-invoice', t('receipt')) + (user.role === 'mohtamim' ? delButton('fees', f.id) : ''))))}`;
+    },
+
+    hifz() {
+        const ids = new Set(myStudents().map(s => s.id));
+        return `${can('hifz') ? form('hifz', select('studentId', t('student'), studentOptions()) + input('sabaq', t('sabaq'), 'required') +
+                input('sabqi', t('sabqi')) + input('manzil', t('manzil')) + select('grade', t('grade'), gradeOptions()), t('save')) : ''}
+            ${table([t('date'), t('student'), t('sabaq'), t('sabqi'), t('manzil'), t('grade'), ''], DB.hifz.filter(h => ids.has(h.studentId)).map(h =>
+                row([`<span dir="ltr">${esc(h.date)}</span>`, studentName(h.studentId), esc(h.sabaq), esc(h.sabqi), esc(h.manzil), t(esc(h.grade))],
+                    can('hifz') ? delButton('hifz', h.id) : '')))}`;
+    },
+
+    exams() {
+        const ids = new Set(myStudents().map(s => s.id));
+        return `${can('exams') ? form('exam', select('studentId', t('student'), studentOptions()) + input('exam', t('exam_name'), 'required') +
+                input('subject', t('subject'), 'required') + input('written', t('written'), 'type="number" min="0" required') +
+                input('oral', t('oral'), 'type="number" min="0" required') + select('grade', t('grade'), gradeOptions()), t('save')) : ''}
+            ${table([t('student'), t('exam_name'), t('subject'), t('written'), t('oral'), t('total'), t('grade'), ''], DB.exams.filter(e => ids.has(e.studentId)).map(e =>
+                row([studentName(e.studentId), esc(e.exam), esc(e.subject), esc(e.written), esc(e.oral), Number(e.written) + Number(e.oral), t(esc(e.grade))],
+                    button('card', e.studentId, 'fa-file-lines', t('result_card')) + (can('exams') ? delButton('exams', e.id) : ''))))}`;
+    },
+
+    library() {
+        return `${can('library') ? form('book', input('title', t('book'), 'required') + input('author', t('author')) + input('cat', t('category')) +
+                input('copies', t('copies'), 'type="number" min="1" required')) : ''}
+            ${table([t('book'), t('author'), t('category'), t('copies'), t('available'), ''], DB.books.map(b =>
+                row([esc(b.title), esc(b.author), esc(b.cat), esc(b.copies), esc(b.available)], can('library')
+                    ? `${button('lend', b.id, 'fa-arrow-up-from-bracket', t('issue'))} ${button('unlend', b.id, 'fa-rotate-left', t('give_back'))} ${delButton('books', b.id)}` : '')))}`;
+    },
+
+    hostel() {
+        return `${can('hostel') ? form('room', input('room', t('room'), 'required') + input('capacity', t('capacity'), 'type="number" min="1" required') + input('warden', t('warden'))) : ''}
+            ${table([t('room'), t('capacity'), t('occupied'), t('warden'), ''], DB.hostel.map(r =>
+                row([esc(r.room), esc(r.capacity), esc(r.occupied), esc(r.warden)], can('hostel')
+                    ? `${button('enter', r.id, 'fa-plus', t('add'))} ${button('vacate', r.id, 'fa-minus', t('del'))} ${delButton('hostel', r.id)}` : '')))}`;
+    },
+
+    users() {
+        return `<form data-form="user" class="card no-print space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${input('name', t('full_name'), 'required')}${select('role', t('role'), ROLES.map(r => [r, t('r_' + r)]), 'ustad')}
+                    ${input('username', t('username'), 'required dir="ltr" autocapitalize="none"')}${input('password', t('password'), 'type="password" required minlength="6" dir="ltr"')}
+                </div>
+                <fieldset class="text-sm"><legend class="font-bold mb-1">${t('classes_assigned')}</legend>
+                    <div class="grid grid-cols-2 gap-1">${allClasses().map(([v, n]) => `<label class="flex gap-1"><input type="checkbox" name="classes" value="${esc(v)}">${n}</label>`).join('')}</div></fieldset>
+                <button class="btn btn-main">${t('add')}</button>
+            </form>
+            ${table([t('full_name'), t('username'), t('role'), t('cls'), ''], DB.users.map(u =>
+                row([esc(u.name), `<span dir="ltr">${esc(u.username)}</span>`, t('r_' + u.role),
+                    (u.classes || []).map(v => clsName(v.split('|')[1])).join('، ')],
+                    u.id === user.id ? '' : button('setPassword', u.id, 'fa-key', t('reset_password')) + ' ' + delButton('users', u.id))))}`;
+    },
+
+    settings() {
+        return `<form data-form="inst" class="card no-print space-y-3">
+                <h3 class="font-bold text-emerald-900">${t('inst_info')}</h3>
+                ${input('inst', t('inst_name'), 'required', DB.inst.name)}${input('address', t('address'), '', DB.inst.address)}
+                ${input('phone', t('phone'), 'dir="ltr"', DB.inst.phone)}
+                <label class="block text-sm">${t('logo')}<input name="logo" type="file" accept="image/*" class="field"></label>
+                <button class="btn btn-main">${t('save')}</button>
+            </form>
+            <div class="card no-print flex flex-wrap gap-3">
+                <button data-act="backup" class="btn btn-main"><i class="fa-solid fa-download"></i>${t('backup')}</button>
+                <label class="btn btn-gold"><i class="fa-solid fa-upload"></i>${t('restore')}<input type="file" data-change="restore" class="hidden"></label>
+            </div>`;
+    },
+
+    account() {
+        return `<form data-form="password" class="card no-print space-y-3 max-w-md">
+            <p class="font-bold">${esc(user.name)} — ${t('r_' + user.role)}</p>
+            ${input('old', t('old_password'), 'type="password" required dir="ltr"')}
+            ${input('password', t('new_password'), 'type="password" required minlength="6" dir="ltr"')}
+            <button class="btn btn-main">${t('reset_password')}</button></form>`;
+    }
+};
+
+function filterStudents() {
+    const body = document.getElementById('student-rows');
+    if (!body) return;
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const c = document.getElementById('qc').value;
+    const rows = myStudents().filter(s => (!c || `${s.dept}|${s.cls}` === c) &&
+        [s.name, s.father, s.id].some(v => String(v).toLowerCase().includes(q)));
+    body.innerHTML = rows.map(s => row([esc(s.id), esc(s.name), esc(s.father), deptName(s.dept), clsName(s.cls),
+        `<span dir="ltr">${esc(s.phone)}</span>`, ...(isOffice() ? [esc(s.fee), getBalance(s)] : [])],
+        can('students') ? button('editStudent', s.id, 'fa-pen', t('edit')) + ' ' + delButton('students', s.id) : '')).join('')
+        || `<tr><td colspan="9" class="text-center text-slate-400">${t('empty')}</td></tr>`;
+}
+
+function drawChart() {
+    const canvas = document.getElementById('chart');
+    if (!canvas || !window.Chart) return;
+    const list = myStudents();
+    chart = new Chart(canvas, { type: 'bar',
+        data: { labels: DB.departments.map(d => d.key ? t('d_' + d.key) : d.name),
+            datasets: [{ label: t('students'), data: DB.departments.map(d => list.filter(s => s.dept === d.id).length), backgroundColor: '#064e3b' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+}
+
+/* =========================================================
+   7. PRINTABLE DOCUMENTS
+   ========================================================= */
+const signatures = () => `<div class="flex justify-between mt-12 text-sm">
+    <span class="border-t border-slate-500 pt-1 px-6">${t('signature')} — ${t('r_nazim')}</span>
+    <span class="border-t border-slate-500 pt-1 px-6">${t('signature')} — ${t('r_mohtamim')}</span></div>`;
+const facts = pairs => `<div class="card"><table class="data">${pairs.map(([k, v]) => `<tr><td class="font-bold w-1/3">${k}</td><td>${v}</td></tr>`).join('')}</table></div>`;
+const backButton = () => `<button data-act="back" class="btn btn-soft no-print mb-3">${t('back')}</button>`;
+
+function receiptDoc() {
+    const f = DB.fees.find(x => x.id === view.receipt);
+    const s = findStudent(f.studentId);
+    return backButton() + facts([[t('receipt_no'), esc(f.id)], [t('date'), `<span dir="ltr">${esc(f.date)}</span>`],
+        [t('student'), studentName(f.studentId)], [t('father'), esc(s?.father)], [t('cls'), s ? clsName(s.cls) : ''],
+        [t('month'), monthName(f.month)], [t('amount'), esc(f.amount)], [t('balance'), s ? getBalance(s) : '']]) + signatures();
+}
+function resultDoc() {
+    const s = findStudent(view.card);
+    const results = DB.exams.filter(e => e.studentId === view.card);
+    return backButton() + facts([[t('student'), studentName(view.card)], [t('father'), esc(s?.father)], [t('cls'), s ? clsName(s.cls) : ''], [t('id_no'), esc(view.card)]]) +
+        table([t('exam_name'), t('subject'), t('written'), t('oral'), t('total'), t('grade')], results.map(e =>
+            row([esc(e.exam), esc(e.subject), esc(e.written), esc(e.oral), Number(e.written) + Number(e.oral), t(esc(e.grade))]))) + signatures();
+}
+
+/* =========================================================
+   8. FILES: PRINT, SHARE, BACKUP, LOGO
+   ========================================================= */
+const native = () => window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
+
+async function printPage() {
+    try {
+        if (native()) await native().Printer.printWebView({ name: `${DB.inst.name} - ${view.title || t(page)}` });
+        else window.print();
+    } catch (e) { toast(t('save_failed'), true); }
+}
+// Inside the Android app downloads do not work, so write the file and open the share sheet
+async function saveFile(filename, content, type) {
+    if (native()) {
+        try {
+            const { Filesystem, Share } = native();
+            const { uri } = await Filesystem.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
+            await Share.share({ title: filename, files: [uri] });
+        } catch (e) { toast(t('save_failed'), true); }
+        return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = filename;
+    a.click();
+}
+function exportCSV(what) {
+    const students = () => [[t('id_no'), t('name'), t('father'), t('dept'), t('cls'), t('phone'), t('fee_month'), t('balance')],
+        ...DB.students.map(s => [s.id, s.name, s.father, plain(deptName(s.dept)), plain(clsName(s.cls)), s.phone, s.fee, getBalance(s)])];
+    const fees = () => [[t('receipt_no'), t('student'), t('month'), t('amount'), t('date')],
+        ...DB.fees.map(f => [f.id, findStudent(f.studentId)?.name ?? f.studentId, f.month, f.amount, f.date])];
+    const rows = [[DB.inst.name], [DB.inst.address, DB.inst.phone], [t(what)], ...(what === 'fees' ? fees() : students())];
+    // A leading = + - @ would be run as a formula by spreadsheet apps
+    const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    saveFile(`${what}_${today()}.csv`, '\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\n'), 'text/csv;charset=utf-8');
+}
+const plain = html => { const d = document.createElement('textarea'); d.innerHTML = html; return d.value; };
+
+function readLogo(file) {
+    return new Promise(resolve => {
+        if (!file || !file.size) return resolve(null);
+        const img = new Image();
+        img.onload = () => {
+            const scale = Math.min(1, 300 / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale) || 300;
+            canvas.height = Math.round(img.height * scale) || 300;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(img.src);
+            resolve(canvas.toDataURL('image/png'));
         };
+        img.onerror = () => resolve(null);
+        img.src = URL.createObjectURL(file);
+    });
+}
 
-        /* =========================================================
-           2. OFFLINE DATABASE (LOCALSTORAGE WITH SAMPLE SEED DATA)
-           ========================================================= */
-        const DB_KEY = 'madrasa_numan_db_v1';
+function parseBackup(text) {
+    const data = migrate(JSON.parse(text));
+    if (!LISTS.every(k => Array.isArray(data[k])) || !data.attendance || !data.inst) throw new Error('bad backup');
+    if (!data.users.every(u => ROLES.includes(u.role))) throw new Error('bad role');
+    if (!String(data.inst.logo || 'data:image/').startsWith('data:image/')) data.inst.logo = '';
+    data.departments.forEach(d => { if (d.key && !BUILTIN[d.key]) delete d.key; });
+    return data;
+}
 
-        const defaultDB = {
-            lang: 'ur',
-            departments: [
-                { id: 'DARS', name: 'درس نظامی', nameEn: 'Dars-e-Nizami', head: 'مولانا عبدالحمید صاحب', classes: 8 },
-                { id: 'HIFZ', name: 'حفظ القرآن', nameEn: 'Hifz-ul-Quran', head: 'قاری محمد یوسف صاحب', classes: 5 },
-                { id: 'NAZRA', name: 'ناظرہ قرآن', nameEn: 'Nazra Quran', head: 'قاری سلیمان صاحب', classes: 4 },
-                { id: 'TAJWEED', name: 'تجوید و قراءت', nameEn: 'Tajweed & Qiraat', head: 'قاری عبدالرحمن صاحب', classes: 2 },
-                { id: 'TAKHASSUS', name: 'تخصص فی الفقہ', nameEn: 'Takhassus fil Fiqh', head: 'مفتی زکریا صاحب', classes: 1 }
-            ],
-            students: [
-                { id: 'MNT-2026-001', name: 'محمد عمر فاروق', father: 'عبداللہ خان', dept: 'DARS', cls: 'درجہ اولیٰ', phone: '0700123456', fee: 1500, paid: 1500, status: 'Active' },
-                { id: 'MNT-2026-002', name: 'احمد اللہ صدیقی', father: 'محمد ابراہیم', dept: 'HIFZ', cls: 'حفظ الف', phone: '0700654321', fee: 1200, paid: 1200, status: 'Active' },
-                { id: 'MNT-2026-003', name: 'عبدالرحمن حقانی', father: 'مولانا حبیب اللہ', dept: 'HIFZ', cls: 'حفظ ب', phone: '0789112233', fee: 1200, paid: 600, status: 'Active' },
-                { id: 'MNT-2026-004', name: 'زبیر احمد نوری', father: 'فضل الرحمن', dept: 'TAJWEED', cls: 'تجوید کورس', phone: '0799445566', fee: 1000, paid: 1000, status: 'Active' },
-                { id: 'MNT-2026-005', name: 'بلال حسین', father: 'نور محمد', dept: 'NAZRA', cls: 'ناظرہ الف', phone: '0777889900', fee: 800, paid: 0, status: 'Active' },
-                { id: 'MNT-2026-006', name: 'سلمان خان', father: 'غلام رسول', dept: 'DARS', cls: 'درجہ رابعہ', phone: '0744556677', fee: 1500, paid: 1500, status: 'Active' }
-            ],
-            teachers: [
-                { id: 'EMP-001', name: 'مولانا عبدالحمید صاحب', role: 'مہتمم و مدرس', dept: 'DARS', salary: 25000, phone: '0700111222' },
-                { id: 'EMP-002', name: 'قاری محمد یوسف صاحب', role: 'ناظم شعبہ حفظ', dept: 'HIFZ', salary: 18000, phone: '0700333444' },
-                { id: 'EMP-003', name: 'مفتی زکریا صاحب', role: 'صدر دارالافتاء', dept: 'TAKHASSUS', salary: 28000, phone: '0700555666' }
-            ],
-            attendance: {}, // Format: { 'YYYY-MM-DD': { studentId: 'P'|'A'|'L' } }
-            hifz: [
-                { id: 1, studentId: 'MNT-2026-002', date: new Date().toISOString().split('T')[0], sabaq: 'سورۃ البقرہ (آیت 1-15)', sabqi: 'پارہ 1 نصف', manzil: 'پارہ 30 مکمل', grade: 'ممتاز' },
-                { id: 2, studentId: 'MNT-2026-003', date: new Date().toISOString().split('T')[0], sabaq: 'سورۃ آل عمران (آیت 10-20)', sabqi: 'پارہ 2 ربع', manzil: 'پارہ 29', grade: 'جید' }
-            ],
-            fees: [
-                { id: 'RCP-1001', studentId: 'MNT-2026-001', month: 'December 2026', amount: 1500, date: new Date().toISOString().split('T')[0], type: 'Monthly Fee' },
-                { id: 'RCP-1002', studentId: 'MNT-2026-002', month: 'December 2026', amount: 1200, date: new Date().toISOString().split('T')[0], type: 'Monthly Fee' }
-            ],
-            exams: [
-                { studentId: 'MNT-2026-001', exam: 'سہ ماہی امتحان', subject: 'نحو و صرف', written: 85, oral: 18, grade: 'ممتاز' },
-                { studentId: 'MNT-2026-006', exam: 'سہ ماہی امتحان', subject: 'اصول الفقہ', written: 76, oral: 15, grade: 'جید جداً' }
-            ],
-            books: [
-                { id: 'BK-001', title: 'صحیح البخاری (جلد اول)', author: 'امام بخاریؒ', cat: 'حدیث', copies: 10, available: 8 },
-                { id: 'BK-002', title: 'الھدایہ فی شرح بدایۃ المبتدی', author: 'علامہ مرغینانیؒ', cat: 'فقہ حنفی', copies: 15, available: 12 },
-                { id: 'BK-003', title: 'تفسیر ابن کثیر', author: 'حافظ ابن کثیرؒ', cat: 'تفسیر', copies: 6, available: 5 }
-            ],
-            hostel: [
-                { room: 'کمرہ 101', capacity: 6, occupied: 5, warden: 'قاری سلیمان' },
-                { room: 'کمرہ 102', capacity: 6, occupied: 6, warden: 'قاری سلیمان' },
-                { room: 'کمرہ 103', capacity: 8, occupied: 4, warden: 'مولانا فاروق' }
-            ]
-        };
+/* =========================================================
+   9. ACTIONS
+   ========================================================= */
+const AREA = { students: 'students', departments: 'departments', teachers: 'teachers', fees: 'fees', hifz: 'hifz', exams: 'exams', books: 'library', hostel: 'hostel', users: 'users' };
+const go = () => { if (saveDB()) toast(t('saved')); view = { date: view.date, class: view.class }; render(); };
 
-        // --- FEE MONTHS & STUDENT NUMBERS ---
-        const FIRST_FEE_MONTH = '2026-12'; // for records saved before startMonth existed
-
-        function monthKey(d = new Date()) {
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const ACTIONS = {
+    nav: id => { page = id; view = {}; render(); },
+    menu: () => { ['sidebar','shade'].forEach(x => document.getElementById(x).classList.toggle('hidden')); document.getElementById('sidebar').classList.toggle('flex'); },
+    logout: () => { setSession(null); page = 'dashboard'; view = {}; render(); },
+    forgot: () => { view = { forgot: !view.forgot }; render(); },
+    codeDone: () => { view = {}; render(); },
+    print: printPage,
+    csv: what => isOffice() && exportCSV(what),
+    back: () => { view = {}; render(); },
+    receipt: id => { view = { receipt: id, title: t('receipt') }; render(); },
+    card: id => { view = { card: id, title: t('result_card') }; render(); },
+    editStudent: id => { if (!can('students')) return; view = { edit: id }; render(); window.scrollTo(0, 0); },
+    mark: (sid, el) => {
+        if (!can('attendance') || !myStudents().some(s => s.id === sid)) return;
+        (DB.attendance[view.date || today()] ||= {})[sid] = el.dataset.value;
+        saveDB(); render();
+    },
+    delete: value => {
+        const [list, id] = [value.slice(0, value.indexOf(':')), value.slice(value.indexOf(':') + 1)];
+        if (!can(AREA[list]) || (list === 'fees' && user.role !== 'mohtamim')) return;
+        if (list === 'departments' && DB.students.some(s => s.dept === id)) return toast(t('in_use'), true);
+        if (!confirm(t('confirm_del'))) return;
+        if (list === 'fees') {
+            const fee = DB.fees.find(f => f.id === id);
+            const s = fee && findStudent(fee.studentId);
+            if (s) s.paid = Math.max(0, Number(s.paid || 0) - Number(fee.amount || 0));
         }
-        function monthLabel(d = new Date()) {
-            return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-        }
-        // Monthly fee for every month since admission, minus everything paid so far
-        function getBalance(s) {
-            const [y, m] = (s.startMonth || FIRST_FEE_MONTH).split('-').map(Number);
-            const now = new Date();
-            const months = Math.max(1, (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1);
-            return Math.max(0, Number(s.fee || 0) * months - Number(s.paid || 0));
-        }
-        function studentNum(id) {
-            return Number(String(id).split('-').pop()) || 0;
-        }
-        function makeStudentId(n) {
-            return `MNT-2026-${String(n).padStart(3, '0')}`;
-        }
-        function prepareDB(db) {
-            const used = [...db.students.map(s => s.id), ...db.fees.map(f => f.studentId),
-                ...db.hifz.map(h => h.studentId), ...db.exams.map(e => e.studentId),
-                ...Object.values(db.attendance).flatMap(day => Object.keys(day))];
-            db.studentSeq = Math.max(db.studentSeq || 0, ...used.map(studentNum));
-            const seen = new Set();
-            // Newest students are first, so walk backwards: the older record keeps its ID
-            for (let i = db.students.length - 1; i >= 0; i--) {
-                const s = db.students[i];
-                if (seen.has(s.id)) s.id = makeStudentId(++db.studentSeq);
-                seen.add(s.id);
-                if (!s.startMonth) s.startMonth = FIRST_FEE_MONTH;
-            }
-            return db;
-        }
-        function freshDB() {
-            return prepareDB(JSON.parse(JSON.stringify(defaultDB)));
-        }
+        DB[list] = DB[list].filter(x => String(x.id) !== id);
+        saveDB(); toast(t('deleted')); render();
+    },
+    head: id => {
+        if (!can('departments')) return;
+        const value = prompt(t('head'), findDept(id).head || '');
+        if (value !== null) { findDept(id).head = value.trim(); go(); }
+    },
+    setPassword: async id => {
+        if (!can('users')) return;
+        const value = prompt(t('new_password'));
+        if (value === null) return;
+        if (value.length < 6) return toast(t('short_password'), true);
+        Object.assign(DB.users.find(u => u.id === id), await makeHash(value));
+        go();
+    },
+    lend: id => stock('library', DB.books, id, 'available', -1, 'copies'),
+    unlend: id => stock('library', DB.books, id, 'available', 1, 'copies'),
+    enter: id => stock('hostel', DB.hostel, id, 'occupied', 1, 'capacity'),
+    vacate: id => stock('hostel', DB.hostel, id, 'occupied', -1, 'capacity'),
+    backup: () => can('settings') && saveFile(`madrasa_backup_${today()}.json`, JSON.stringify(DB, null, 2), 'application/json')
+};
+function stock(area, list, id, field, step, limit) {
+    if (!can(area)) return;
+    const item = list.find(x => x.id === id);
+    item[field] = Math.min(Number(item[limit]), Math.max(0, Number(item[field]) + step));
+    saveDB(); render();
+}
 
-        let DB = JSON.parse(localStorage.getItem(DB_KEY));
-        DB = DB ? prepareDB(DB) : freshDB();
-        function saveDB() {
-            localStorage.setItem(DB_KEY, JSON.stringify(DB));
-        }
-        saveDB();
+const FORMS = {
+    async setup(f, fd) {
+        const db = legacy && fd.get('keep') ? migrate(legacy) : emptyDB();
+        db.lang = lang;
+        db.inst = { name: fd.get('inst').trim(), address: fd.get('address').trim(), phone: fd.get('phone').trim(), logo: await readLogo(fd.get('logo')) || '' };
+        const code = hex(crypto.getRandomValues(new Uint8Array(5))).toUpperCase();
+        db.recovery = await makeHash(code);
+        db.users = [{ id: 'U-1', name: fd.get('name').trim(), username: cleanUser(fd.get('username')), role: 'mohtamim', classes: [], ...await makeHash(fd.get('password')) }];
+        DB = db;
+        if (!saveDB()) { DB = null; return; }
+        legacy = null;
+        view = { newCode: code };
+        render();
+    },
+    async login(f, fd) {
+        const u = DB.users.find(x => x.username === cleanUser(fd.get('username')));
+        if (!u || !await matches(fd.get('password'), u)) return toast(t('bad_login'), true);
+        setSession(u); view = {}; page = 'dashboard'; render();
+    },
+    async recover(f, fd) {
+        const u = DB.users.find(x => x.username === cleanUser(fd.get('username')) && x.role === 'mohtamim');
+        if (!u || !await matches(String(fd.get('code')).trim().toUpperCase(), DB.recovery)) return toast(t('bad_code'), true);
+        Object.assign(u, await makeHash(fd.get('password')));
+        view = {}; saveDB(); toast(t('saved')); render();
+    },
+    async password(f, fd) {
+        if (!await matches(fd.get('old'), user)) return toast(t('bad_login'), true);
+        Object.assign(user, await makeHash(fd.get('password')));
+        go();
+    },
+    async user(f, fd) {
+        if (!can('users')) return;
+        const username = cleanUser(fd.get('username'));
+        if (DB.users.some(u => u.username === username)) return toast(t('user_exists'), true);
+        const role = fd.get('role');
+        DB.users.push({ id: newId('U'), name: fd.get('name').trim(), username, role, classes: role === 'ustad' ? fd.getAll('classes') : [], ...await makeHash(fd.get('password')) });
+        go();
+    },
+    async inst(f, fd) {
+        if (!can('settings')) return;
+        const logo = await readLogo(fd.get('logo'));
+        Object.assign(DB.inst, { name: fd.get('inst').trim(), address: fd.get('address').trim(), phone: fd.get('phone').trim() }, logo ? { logo } : {});
+        go();
+    },
+    student(f, fd) {
+        if (!can('students')) return;
+        const data = Object.fromEntries(fd);
+        if ('fee' in data) data.fee = Number(data.fee);
+        if (view.edit) Object.assign(findStudent(view.edit), data);
+        else DB.students.unshift({ fee: 0, ...data, id: `ST-${String(++DB.studentSeq).padStart(4, '0')}`, paid: 0, startMonth: monthKey() });
+        go();
+    },
+    dept(f, fd) {
+        if (!can('departments')) return;
+        DB.departments.push({ id: newId('D'), name: fd.get('name').trim(), head: fd.get('head').trim(), classes: [] });
+        go();
+    },
+    class(f, fd) {
+        if (!can('departments')) return;
+        const d = findDept(fd.get('dept'));
+        const name = fd.get('name').trim().replace(/\|/g, '/');
+        if (!d.classes.includes(name)) d.classes.push(name);
+        go();
+    },
+    teacher(f, fd) { if (!can('teachers')) return; DB.teachers.push({ id: newId('EMP'), ...Object.fromEntries(fd) }); go(); },
+    fee(f, fd) {
+        if (!can('fees')) return;
+        const s = findStudent(fd.get('studentId'));
+        if (!s) return;
+        const amount = Number(fd.get('amount'));
+        s.paid = Number(s.paid || 0) + amount;
+        DB.fees.unshift({ id: `RCP-${1000 + ++DB.seq}`, studentId: s.id, month: fd.get('month'), amount, date: today() });
+        go();
+    },
+    hifz(f, fd) { if (!can('hifz') || !fd.get('studentId')) return; DB.hifz.unshift({ id: newId('H'), date: today(), ...Object.fromEntries(fd) }); go(); },
+    exam(f, fd) {
+        if (!can('exams') || !fd.get('studentId')) return;
+        DB.exams.unshift({ id: newId('EX'), ...Object.fromEntries(fd), written: Number(fd.get('written')), oral: Number(fd.get('oral')) });
+        go();
+    },
+    book(f, fd) { if (!can('library')) return; const copies = Number(fd.get('copies')); DB.books.push({ id: newId('BK'), ...Object.fromEntries(fd), copies, available: copies }); go(); },
+    room(f, fd) { if (!can('hostel')) return; DB.hostel.push({ id: newId('RM'), ...Object.fromEntries(fd), occupied: 0 }); go(); }
+};
 
-        let currentPage = 'dashboard';
-        let activeChart = null;
+const CHANGES = {
+    lang: el => { lang = el.value; if (DB) { DB.lang = lang; saveDB(); } if (view.title) view.title = t(view.receipt ? 'receipt' : 'result_card'); render(); },
+    // Re-draw only the class list so typed text is not lost
+    formDept: el => { el.form.elements.cls.innerHTML = classOptions(el.value).map(([v, n]) => `<option value="${esc(v)}">${n}</option>`).join(''); },
+    filter: () => filterStudents(),
+    date: el => { view.date = el.value || today(); render(); },
+    class: el => { view.class = el.value; render(); },
+    restore: async el => {
+        const file = el.files[0];
+        el.value = '';
+        if (!file || (DB?.users.length && !can('settings'))) return;
+        let data;
+        try { data = parseBackup(await file.text()); }
+        catch (e) { return toast(t('bad_backup'), true); }
+        if ((DB || legacy) && !confirm(t('confirm_restore'))) return;
+        DB = data;
+        lang = DB.lang || lang;
+        saveDB(); setSession(null); view = {}; page = 'dashboard'; render();
+        toast(t('saved'));
+    }
+};
 
-        /* =========================================================
-           3. UTILITIES & UI HELPERS
-           ========================================================= */
-        function t(key) {
-            return (i18n[DB.lang] && i18n[DB.lang][key]) ? i18n[DB.lang][key] : key;
-        }
+document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (el) ACTIONS[el.dataset.act](el.dataset.id, el);
+});
+document.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = e.target.dataset.form;
+    if (name) FORMS[name](e.target, new FormData(e.target));
+});
+document.addEventListener('change', e => { const k = e.target.dataset.change; if (k) CHANGES[k](e.target); });
+document.addEventListener('input', e => { if (e.target.dataset.input === 'filter') filterStudents(); });
 
-        function showToast(msg, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const bg = type === 'success' ? 'bg-emerald-900 border-gold-500' : 'bg-red-700 border-red-400';
-            const el = document.createElement('div');
-            el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg border-r-4 text-sm flex items-center gap-2 pointer-events-auto transition-opacity duration-300`;
-            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-gold-400' : 'fa-circle-exclamation'}"></i><span>${msg}</span>`;
-            container.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
-        }
-
-        function toggleSidebar() {
-            const sb = document.getElementById('sidebar');
-            const ov = document.getElementById('sidebar-overlay');
-            const isHidden = sb.classList.contains('translate-x-full') || sb.classList.contains('-translate-x-full');
-            const isRtl = document.documentElement.dir === 'rtl';
-            if (sb.classList.contains('hidden-mobile')) {
-                sb.classList.remove('hidden-mobile', 'translate-x-full', '-translate-x-full');
-                ov.classList.remove('hidden');
-            } else {
-                sb.classList.add('hidden-mobile', isRtl ? 'translate-x-full' : '-translate-x-full');
-                ov.classList.add('hidden');
-            }
-        }
-
-        function changeLanguage(lang) {
-            DB.lang = lang;
-            saveDB();
-            const dir = i18n[lang].dir;
-            document.documentElement.lang = lang;
-            document.documentElement.dir = dir;
-            document.body.className = `bg-slate-50 text-slate-800 lang-${lang} min-h-screen flex flex-col`;
-            document.getElementById('brand-title').textContent = t('brand_title');
-            document.getElementById('lang-switcher').value = lang;
-
-            // Translate static UI elements
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                el.textContent = t(el.getAttribute('data-i18n'));
-            });
-            navigate(currentPage);
-        }
-
-        function navigate(page) {
-            currentPage = page;
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.getAttribute('data-page') === page) {
-                    btn.classList.add('bg-emerald-800', 'text-white');
-                    btn.classList.remove('text-emerald-100');
-                } else {
-                    btn.classList.remove('bg-emerald-800', 'text-white');
-                    btn.classList.add('text-emerald-100');
-                }
-            });
-            document.getElementById('page-title').textContent = t(`nav_${page}`);
-
-            // Hide sidebar on mobile after click
-            if (window.innerWidth < 1024) {
-                const sb = document.getElementById('sidebar');
-                const isRtl = document.documentElement.dir === 'rtl';
-                sb.classList.add('hidden-mobile', isRtl ? 'translate-x-full' : '-translate-x-full');
-                document.getElementById('sidebar-overlay').classList.add('hidden');
-            }
-
-            const main = document.getElementById('app-content');
-            switch (page) {
-                case 'dashboard': renderDashboard(main); break;
-                case 'students': renderStudents(main); break;
-                case 'departments': renderDepartments(main); break;
-                case 'teachers': renderTeachers(main); break;
-                case 'attendance': renderAttendance(main); break;
-                case 'fees': renderFees(main); break;
-                case 'hifz': renderHifz(main); break;
-                case 'exams': renderExams(main); break;
-                case 'library': renderLibrary(main); break;
-                case 'hostel': renderHostel(main); break;
-                case 'settings': renderSettings(main); break;
-            }
-        }
-
-        function getDeptName(id) {
-            const d = DB.departments.find(x => x.id === id);
-            return d ? d.name : id;
-        }
-
-        // In the Android app, downloads do not work, so write the file and open the share sheet
-        async function saveFile(filename, content, type) {
-            const cap = window.Capacitor;
-            if (cap?.isNativePlatform?.()) {
-                try {
-                    const { Filesystem, Share } = cap.Plugins;
-                    const { uri } = await Filesystem.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
-                    await Share.share({ title: filename, files: [uri] });
-                    return true;
-                } catch (err) {
-                    showToast('فائل محفوظ نہیں ہوئی۔', 'error');
-                    return false;
-                }
-            }
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([content], { type }));
-            a.download = filename;
-            a.click();
-            return true;
-        }
-
-        function exportCSV(rows, filename) {
-            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-            return saveFile(filename, "\uFEFF" + csv, 'text/csv;charset=utf-8;');
-        }
-
-        /* =========================================================
-           4. MODULE RENDERERS
-           ========================================================= */
-
-        // --- DASHBOARD ---
-        function renderDashboard(el) {
-            const today = new Date().toISOString().split('T')[0];
-            const attToday = DB.attendance[today] || {};
-            const presentCount = Object.values(attToday).filter(v => v === 'P').length || DB.students.length;
-            const totalCollected = DB.fees.filter(f => f.month === monthLabel()).reduce((s, f) => s + Number(f.amount || 0), 0);
-            const totalOutstanding = DB.students.reduce((s, x) => s + getBalance(x), 0);
-
-            el.innerHTML = `
-                <!-- Welcome Banner -->
-                <div class="islamic-pattern rounded-2xl p-5 sm:p-6 text-white shadow-lg mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border border-gold-500/30">
-                    <div>
-                        <p class="text-gold-400 text-xs sm:text-sm font-semibold mb-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-                        <h3 class="text-xl sm:text-2xl font-bold">مدرسہ نعمان بن ثابت رحمہ اللہ</h3>
-                        <p class="text-emerald-100 text-xs sm:text-sm mt-1">آف لائن فرسٹ مینجمنٹ سسٹم • 1,000+ طلبہ کے لیے تیار</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="navigate('students')" class="bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">
-                            <i class="fa-solid fa-user-plus ml-1"></i> ${t('btn_add')}
-                        </button>
-                    </div>
-                </div>
-
-                <!-- KPI Stat Cards -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl"><i class="fa-solid fa-user-graduate"></i></div>
-                        <div>
-                            <div class="text-xs text-slate-500">${t('stat_total_students')}</div>
-                            <div class="text-2xl font-bold text-emerald-950">${DB.students.length}</div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl"><i class="fa-solid fa-chalkboard-user"></i></div>
-                        <div>
-                            <div class="text-xs text-slate-500">${t('stat_teachers')}</div>
-                            <div class="text-2xl font-bold text-emerald-950">${DB.teachers.length}</div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl"><i class="fa-solid fa-clipboard-check"></i></div>
-                        <div>
-                            <div class="text-xs text-slate-500">${t('stat_attendance')}</div>
-                            <div class="text-2xl font-bold text-emerald-950">${presentCount}/${DB.students.length}</div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl"><i class="fa-solid fa-coins"></i></div>
-                        <div>
-                            <div class="text-xs text-slate-500">${t('stat_fees')}</div>
-                            <div class="text-xl font-bold text-emerald-900">${totalCollected.toLocaleString()}</div>
-                            <div class="text-[10px] text-red-600">${t('stat_outstanding')}: ${totalOutstanding.toLocaleString()}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Charts & Department Summary -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                        <h4 class="font-bold text-emerald-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-column text-gold-500"></i> شعبہ جات کے لحاظ سے طلبہ کی تعداد</h4>
-                        <div class="h-64 relative"><canvas id="deptChart"></canvas></div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                        <h4 class="font-bold text-emerald-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-gold-500"></i> حالیہ حفظ ریکارڈ</h4>
-                        <div class="space-y-3">
-                            ${DB.hifz.slice(0, 4).map(h => {
-                                const st = DB.students.find(s => s.id === h.studentId);
-                                return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-                                    <div class="font-bold text-emerald-900">${st ? st.name : h.studentId}</div>
-                                    <div class="text-slate-600 mt-1">سبق: ${h.sabaq}</div>
-                                    <div class="text-emerald-700 mt-0.5 font-semibold">درجہ: ${h.grade} • ${h.date}</div>
-                                </div>`;
-                            }).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Render Chart
-            setTimeout(() => {
-                const ctx = document.getElementById('deptChart');
-                if (!ctx) return;
-                if (activeChart) activeChart.destroy();
-                const labels = DB.departments.map(d => d.name);
-                const data = DB.departments.map(d => DB.students.filter(s => s.dept === d.id).length);
-                activeChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels,
-                        datasets: [{
-                            label: t('stat_total_students'),
-                            data,
-                            backgroundColor: '#065f46',
-                            borderColor: '#d4af37',
-                            borderWidth: 2,
-                            borderRadius: 8
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-                });
-            }, 50);
-        }
-
-        // --- STUDENTS MANAGEMENT ---
-        function renderStudents(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6 no-print">
-                    <h4 class="font-bold text-emerald-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-user-plus text-gold-500"></i> نیا طالب علم رجسٹریشن</h4>
-                    <form id="student-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <input required name="name" placeholder="طالب علم کا مکمل نام" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                        <input required name="father" placeholder="والد کا نام" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                        <select name="dept" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                            ${DB.departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}
-                        </select>
-                        <input required name="cls" placeholder="درجہ / کلاس (مثلاً حفظ الف)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                        <input required name="phone" placeholder="رابطہ نمبر" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                        <input required name="fee" type="number" placeholder="ماہانہ فیس" class="border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-                        <button type="submit" class="sm:col-span-2 bg-emerald-900 hover:bg-emerald-800 text-white font-bold rounded-lg px-4 py-2 text-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-floppy-disk"></i> ${t('btn_save')}
-                        </button>
-                    </form>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <div class="flex flex-col sm:flex-row justify-between gap-3 mb-4 no-print">
-                        <input id="student-search" oninput="filterStudents()" placeholder="${t('search_placeholder')}" class="border border-slate-300 rounded-lg px-3 py-2 text-sm flex-1 outline-none focus:ring-2 focus:ring-emerald-600">
-                        <select id="student-dept-filter" onchange="filterStudents()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none">
-                            <option value="">${t('all_depts')}</option>
-                            ${DB.departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}
-                        </select>
-                        <button onclick="exportStudentsCSV()" class="bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold text-xs px-4 py-2 rounded-lg flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-csv"></i> ${t('btn_export_csv')}
-                        </button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-right border-collapse">
-                            <thead class="bg-emerald-900 text-white">
-                                <tr>
-                                    <th class="p-3 rounded-tr-lg">ID</th>
-                                    <th class="p-3">نام طالب علم</th>
-                                    <th class="p-3">ولدیت</th>
-                                    <th class="p-3">شعبہ</th>
-                                    <th class="p-3">درجہ</th>
-                                    <th class="p-3">رابطہ</th>
-                                    <th class="p-3">فیس</th>
-                                    <th class="p-3 rounded-tl-lg no-print">عمل</th>
-                                </tr>
-                            </thead>
-                            <tbody id="student-table-body" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('student-form').onsubmit = (e) => {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                DB.studentSeq += 1;
-                DB.students.unshift({
-                    id: makeStudentId(DB.studentSeq),
-                    startMonth: monthKey(),
-                    name: fd.get('name'),
-                    father: fd.get('father'),
-                    dept: fd.get('dept'),
-                    cls: fd.get('cls'),
-                    phone: fd.get('phone'),
-                    fee: Number(fd.get('fee')),
-                    paid: 0,
-                    status: 'Active'
-                });
-                saveDB();
-                e.target.reset();
-                filterStudents();
-                showToast(t('student_added'));
-            };
-            filterStudents();
-        }
-
-        function filterStudents() {
-            const q = (document.getElementById('student-search')?.value || '').toLowerCase();
-            const dept = document.getElementById('student-dept-filter')?.value || '';
-            const tbody = document.getElementById('student-table-body');
-            if (!tbody) return;
-            const list = DB.students.filter(s =>
-                (!dept || s.dept === dept) &&
-                (s.name.toLowerCase().includes(q) || s.father.toLowerCase().includes(q) || s.id.toLowerCase().includes(q))
-            );
-            tbody.innerHTML = list.map(s => `
-                <tr class="hover:bg-emerald-50/50 transition">
-                    <td class="p-3 font-mono text-xs text-emerald-800 font-bold">${s.id}</td>
-                    <td class="p-3 font-bold">${s.name}</td>
-                    <td class="p-3 text-slate-600">${s.father}</td>
-                    <td class="p-3"><span class="bg-emerald-100 text-emerald-900 text-xs px-2 py-0.5 rounded-full">${getDeptName(s.dept)}</span></td>
-                    <td class="p-3">${s.cls}</td>
-                    <td class="p-3 font-mono text-xs">${s.phone}</td>
-                    <td class="p-3 font-semibold">${s.fee}</td>
-                    <td class="p-3 no-print">
-                        <button onclick="deleteStudent('${s.id}')" class="text-red-600 hover:text-red-800 text-xs px-2 py-1 rounded bg-red-50"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function deleteStudent(id) {
-            const st = DB.students.find(s => s.id === id);
-            if (!st || !confirm(`کیا آپ واقعی "${st.name}" (${st.id}) کا ریکارڈ حذف کرنا چاہتے ہیں؟`)) return;
-            DB.students = DB.students.filter(s => s.id !== id);
-            saveDB();
-            filterStudents();
-            showToast('ریکارڈ حذف کر دیا گیا۔');
-        }
-
-        function exportStudentsCSV() {
-            const rows = [['ID', 'Name', 'Father', 'Department', 'Class', 'Phone', 'Fee', 'Paid', 'Balance']];
-            DB.students.forEach(s => rows.push([s.id, s.name, s.father, getDeptName(s.dept), s.cls, s.phone, s.fee, s.paid, getBalance(s)]));
-            exportCSV(rows, 'madrasa_students.csv');
-        }
-
-        // --- DEPARTMENTS ---
-        function renderDepartments(el) {
-            el.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    ${DB.departments.map(d => {
-                        const count = DB.students.filter(s => s.dept === d.id).length;
-                        return `
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-emerald-800 hover:shadow-md transition">
-                            <div class="flex justify-between items-start mb-3">
-                                <h4 class="text-lg font-bold text-emerald-900">${d.name}</h4>
-                                <span class="bg-gold-500/20 text-emerald-950 font-mono text-xs px-2 py-0.5 rounded font-bold">${d.id}</span>
-                            </div>
-                            <p class="text-xs text-slate-500 mb-3">${d.nameEn}</p>
-                            <div class="text-sm space-y-1.5 border-t border-slate-100 pt-3">
-                                <div class="flex justify-between"><span class="text-slate-500">ناظم / سربراہ:</span><span class="font-semibold">${d.head}</span></div>
-                                <div class="flex justify-between"><span class="text-slate-500">کل درجات:</span><span class="font-bold text-emerald-800">${d.classes}</span></div>
-                                <div class="flex justify-between"><span class="text-slate-500">موجودہ طلبہ:</span><span class="font-bold text-emerald-800">${count}</span></div>
-                            </div>
-                        </div>`;
-                    }).join('')}
-                </div>
-            `;
-        }
-
-        // --- TEACHERS ---
-        function renderTeachers(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6 no-print">
-                    <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-chalkboard-user text-gold-500 ml-1"></i> نیا استاد / ملازم رجسٹریشن</h4>
-                    <form id="teacher-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <input required name="name" placeholder="مکمل نام" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <input required name="role" placeholder="عہدہ / ذمہ داری" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <select name="dept" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">${DB.departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}</select>
-                        <input required name="salary" type="number" placeholder="ماہانہ مشاہرہ (تنخواہ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <input required name="phone" placeholder="رابطہ نمبر" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <button type="submit" class="sm:col-span-3 bg-emerald-900 text-white font-bold rounded-lg px-4 py-2 text-sm">${t('btn_save')}</button>
-                    </form>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-emerald-900 text-white"><tr><th class="p-3">ID</th><th class="p-3">نام</th><th class="p-3">عہدہ</th><th class="p-3">شعبہ</th><th class="p-3">تنخواہ</th><th class="p-3">رابطہ</th></tr></thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${DB.teachers.map(tc => `<tr><td class="p-3 font-mono text-xs font-bold text-emerald-800">${tc.id}</td><td class="p-3 font-bold">${tc.name}</td><td class="p-3">${tc.role}</td><td class="p-3">${getDeptName(tc.dept)}</td><td class="p-3 font-bold">${Number(tc.salary).toLocaleString()}</td><td class="p-3 font-mono text-xs">${tc.phone}</td></tr>`).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-            document.getElementById('teacher-form').onsubmit = (e) => {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                DB.teachers.push({ id: `EMP-00${DB.teachers.length + 1}`, name: fd.get('name'), role: fd.get('role'), dept: fd.get('dept'), salary: Number(fd.get('salary')), phone: fd.get('phone') });
-                saveDB();
-                renderTeachers(el);
-                showToast('استاد کا ریکارڈ محفوظ ہو گیا۔');
-            };
-        }
-
-        // --- ATTENDANCE ---
-        function renderAttendance(el) {
-            const today = new Date().toISOString().split('T')[0];
-            if (!DB.attendance[today]) DB.attendance[today] = {};
-            const dayAtt = DB.attendance[today];
-
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-                        <h4 class="font-bold text-emerald-900"><i class="fa-solid fa-calendar-day text-gold-500 ml-1"></i> روزانہ حاضری رجسٹر (${today})</h4>
-                        <button onclick="saveDB(); showToast('${t('attendance_saved')}')" class="bg-emerald-900 text-white font-bold text-xs px-5 py-2 rounded-lg"><i class="fa-solid fa-check-double ml-1"></i> ${t('btn_save')}</button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-right">
-                            <thead class="bg-emerald-900 text-white"><tr><th class="p-3">ID</th><th class="p-3">نام طالب علم</th><th class="p-3">درجہ</th><th class="p-3 text-center">حاضری کی کیفیت</th></tr></thead>
-                            <tbody class="divide-y divide-slate-100">
-                                ${DB.students.map(s => {
-                                    const st = dayAtt[s.id] || 'P';
-                                    return `<tr>
-                                        <td class="p-3 font-mono text-xs">${s.id}</td>
-                                        <td class="p-3 font-bold">${s.name}</td>
-                                        <td class="p-3">${s.cls}</td>
-                                        <td class="p-3 flex justify-center gap-2">
-                                            <button onclick="setAtt('${today}','${s.id}','P')" class="px-3 py-1 rounded-lg text-xs font-bold ${st === 'P' ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-600'}">حاضر (P)</button>
-                                            <button onclick="setAtt('${today}','${s.id}','A')" class="px-3 py-1 rounded-lg text-xs font-bold ${st === 'A' ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600'}">غائب (A)</button>
-                                            <button onclick="setAtt('${today}','${s.id}','L')" class="px-3 py-1 rounded-lg text-xs font-bold ${st === 'L' ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600'}">رخصت (L)</button>
-                                        </td>
-                                    </tr>`;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-        }
-        function setAtt(date, sid, status) {
-            if (!DB.attendance[date]) DB.attendance[date] = {};
-            DB.attendance[date][sid] = status;
-            saveDB();
-            renderAttendance(document.getElementById('app-content'));
-        }
-
-        // --- FEES & FINANCE ---
-        function renderFees(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6 no-print">
-                    <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-receipt text-gold-500 ml-1"></i> فیس وصولی کا اندراج</h4>
-                    <form id="fee-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <select name="studentId" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                            ${DB.students.map(s => `<option value="${s.id}">${s.name} (${s.id}) - بقایا: ${getBalance(s)}</option>`).join('')}
-                        </select>
-                        <input required name="amount" type="number" placeholder="وصول شدہ رقم" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <button type="submit" class="bg-emerald-900 text-white font-bold rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-plus ml-1"></i> رسید جاری کریں</button>
-                    </form>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
-                    <h4 class="font-bold text-emerald-900 mb-3">فیس لیجر / حالیہ رسیدیں</h4>
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-emerald-900 text-white"><tr><th class="p-3">رسید نمبر</th><th class="p-3">طالب علم</th><th class="p-3">مہینہ</th><th class="p-3">رقم</th><th class="p-3">تاریخ</th></tr></thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${DB.fees.map(f => {
-                                const st = DB.students.find(x => x.id === f.studentId);
-                                return `<tr><td class="p-3 font-mono text-xs font-bold">${f.id}</td><td class="p-3 font-bold">${st ? st.name : f.studentId}</td><td class="p-3">${f.month}</td><td class="p-3 text-emerald-700 font-bold">${f.amount}</td><td class="p-3 text-xs">${f.date}</td></tr>`;
-                            }).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-            document.getElementById('fee-form').onsubmit = (e) => {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                const sid = fd.get('studentId');
-                const amt = Number(fd.get('amount'));
-                const st = DB.students.find(x => x.id === sid);
-                if (st) st.paid = Number(st.paid || 0) + amt;
-                DB.fees.unshift({ id: `RCP-${1000 + DB.fees.length + 1}`, studentId: sid, month: monthLabel(), amount: amt, date: new Date().toISOString().split('T')[0], type: 'Monthly Fee' });
-                saveDB();
-                renderFees(el);
-                showToast(t('fee_saved'));
-            };
-        }
-
-        // --- HIFZ MANAGEMENT ---
-        function renderHifz(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-6 no-print">
-                    <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-book-quran text-gold-500 ml-1"></i> روزانہ سبق، سبقی اور منزل کا اندراج</h4>
-                    <form id="hifz-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                        <select name="studentId" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                            ${DB.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-                        </select>
-                        <input required name="sabaq" placeholder="سبق (سورۃ / آیات)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <input required name="sabqi" placeholder="سبقی" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <input required name="manzil" placeholder="منزل (پارہ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <select name="grade" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                            <option value="ممتاز">ممتاز</option>
-                            <option value="جید جداً">جید جداً</option>
-                            <option value="جید">جید</option>
-                            <option value="مقبول">مقبول</option>
-                            <option value="کمزور">کمزور</option>
-                        </select>
-                        <button type="submit" class="lg:col-span-5 bg-emerald-900 text-white font-bold rounded-lg px-4 py-2 text-sm">${t('btn_save')}</button>
-                    </form>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-emerald-900 text-white"><tr><th class="p-3">تاریخ</th><th class="p-3">طالب علم</th><th class="p-3">سبق</th><th class="p-3">سبقی</th><th class="p-3">منزل</th><th class="p-3">کیفیت</th></tr></thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${DB.hifz.map(h => {
-                                const st = DB.students.find(x => x.id === h.studentId);
-                                return `<tr><td class="p-3 text-xs font-mono">${h.date}</td><td class="p-3 font-bold">${st ? st.name : h.studentId}</td><td class="p-3">${h.sabaq}</td><td class="p-3">${h.sabqi}</td><td class="p-3">${h.manzil}</td><td class="p-3"><span class="bg-emerald-100 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold">${h.grade}</span></td></tr>`;
-                            }).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-            document.getElementById('hifz-form').onsubmit = (e) => {
-                e.preventDefault();
-                const fd = new FormData(e.target);
-                DB.hifz.unshift({ id: Date.now(), studentId: fd.get('studentId'), date: new Date().toISOString().split('T')[0], sabaq: fd.get('sabaq'), sabqi: fd.get('sabqi'), manzil: fd.get('manzil'), grade: fd.get('grade') });
-                saveDB();
-                renderHifz(el);
-                showToast(t('hifz_saved'));
-            };
-        }
-
-        // --- EXAMS ---
-        function renderExams(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
-                    <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-award text-gold-500 ml-1"></i> امتحانات و نتائج</h4>
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-emerald-900 text-white"><tr><th class="p-3">طالب علم</th><th class="p-3">امتحان</th><th class="p-3">مضمون</th><th class="p-3">تحریری</th><th class="p-3">تقریری</th><th class="p-3">کل</th><th class="p-3">درجہ</th></tr></thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${DB.exams.map(ex => {
-                                const st = DB.students.find(x => x.id === ex.studentId);
-                                return `<tr><td class="p-3 font-bold">${st ? st.name : ex.studentId}</td><td class="p-3">${ex.exam}</td><td class="p-3">${ex.subject}</td><td class="p-3">${ex.written}</td><td class="p-3">${ex.oral}</td><td class="p-3 font-bold text-emerald-900">${ex.written + ex.oral}</td><td class="p-3"><span class="bg-gold-500/20 text-emerald-950 font-bold text-xs px-2 py-0.5 rounded">${ex.grade}</span></td></tr>`;
-                            }).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        // --- LIBRARY ---
-        function renderLibrary(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 overflow-x-auto">
-                    <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-book text-gold-500 ml-1"></i> مکتبہ و کتب خانہ</h4>
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-emerald-900 text-white"><tr><th class="p-3">کوڈ</th><th class="p-3">کتاب کا نام</th><th class="p-3">مصنف</th><th class="p-3">زمرہ</th><th class="p-3">کل نسخے</th><th class="p-3">دستیاب</th></tr></thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${DB.books.map(b => `<tr><td class="p-3 font-mono text-xs">${b.id}</td><td class="p-3 font-bold">${b.title}</td><td class="p-3">${b.author}</td><td class="p-3">${b.cat}</td><td class="p-3">${b.copies}</td><td class="p-3 text-emerald-700 font-bold">${b.available}</td></tr>`).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        // --- HOSTEL ---
-        function renderHostel(el) {
-            el.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                    ${DB.hostel.map(r => `
-                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                            <h4 class="font-bold text-lg text-emerald-900 mb-2"><i class="fa-solid fa-bed text-gold-500 ml-1"></i> ${r.room}</h4>
-                            <div class="text-sm space-y-1">
-                                <div class="flex justify-between"><span>گنجائش:</span><span class="font-bold">${r.capacity} بستر</span></div>
-                                <div class="flex justify-between"><span>موجود طلبہ:</span><span class="font-bold text-emerald-700">${r.occupied}</span></div>
-                                <div class="flex justify-between"><span>نگران:</span><span class="font-semibold">${r.warden}</span></div>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        // --- SETTINGS & BACKUP ---
-        function renderSettings(el) {
-            el.innerHTML = `
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
-                    <h4 class="font-bold text-emerald-900 text-lg"><i class="fa-solid fa-database text-gold-500 ml-2"></i> ڈیٹا بیس بیک اپ اور ریسٹور (Offline JSON Backup)</h4>
-                    <p class="text-sm text-slate-600">آپ تمام طلبہ، حاضری، فیس اور حفظ کا مکمل ریکارڈ اپنے کمپیوٹر یا موبائل میں JSON فائل کے طور پر محفوظ کر سکتے ہیں۔</p>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="downloadBackup()" class="bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i> بیک اپ ڈاؤن لوڈ کریں
-                        </button>
-                        <label class="bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-upload"></i> بیک اپ سے ریکارڈ واپس لائیں
-                            <input type="file" id="restore-input" class="hidden" onchange="restoreBackup(this)">
-                        </label>
-                        <button onclick="resetDemoData()" class="bg-red-50 hover:bg-red-100 text-red-700 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 border border-red-200">
-                            <i class="fa-solid fa-rotate"></i> ڈیفالٹ سیمپل ڈیٹا بحال کریں
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        async function downloadBackup() {
-            const name = `madrasa_backup_${new Date().toISOString().split('T')[0]}.json`;
-            if (await saveFile(name, JSON.stringify(DB, null, 2), 'application/json')) {
-                showToast('بیک اپ فائل تیار ہو گئی۔ اسے محفوظ جگہ رکھیں۔');
-            }
-        }
-
-        // Text from a file is shown as HTML, so strip characters that could run code
-        function cleanValue(key, value) {
-            if (typeof value !== 'string') return value;
-            const text = value.replace(/[<>]/g, '');
-            return key === 'id' || key === 'studentId' ? text.replace(/["'`\\]/g, '') : text;
-        }
-        function parseBackup(text) {
-            const data = JSON.parse(text, cleanValue);
-            const lists = ['departments', 'students', 'teachers', 'hifz', 'fees', 'exams', 'books', 'hostel'];
-            if (!data || !lists.every(k => Array.isArray(data[k])) || typeof data.attendance !== 'object' || !data.attendance) {
-                throw new Error('not a backup file');
-            }
-            return prepareDB(data);
-        }
-        async function restoreBackup(input) {
-            const file = input.files[0];
-            input.value = '';
-            if (!file) return;
-            let data;
-            try {
-                data = parseBackup(await file.text());
-            } catch (err) {
-                showToast('یہ درست بیک اپ فائل نہیں ہے۔', 'error');
-                return;
-            }
-            if (!confirm(`موجودہ ریکارڈ کی جگہ بیک اپ (${data.students.length} طلبہ) آ جائے گا۔ کیا آپ کو یقین ہے؟`)) return;
-            DB = data;
-            saveDB();
-            changeLanguage(DB.lang || 'ur');
-            showToast('ریکارڈ واپس آ گیا۔');
-        }
-
-        function resetDemoData() {
-            if (!confirm('تمام موجودہ ریکارڈ مٹ جائے گا اور نمونے کا ڈیٹا آ جائے گا۔ کیا آپ کو یقین ہے؟')) return;
-            localStorage.removeItem(DB_KEY);
-            DB = freshDB();
-            saveDB();
-            navigate('dashboard');
-            showToast('سیمپل ڈیٹا بحال کر دیا گیا۔');
-        }
-
-        // --- INITIALIZATION ---
-        window.onload = () => {
-            document.getElementById('current-date-sidebar').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            changeLanguage(DB.lang || 'ur');
-        };
-    </script>
+try { user = DB?.users.find(u => u.id === sessionStorage.getItem('uid')) || null; } catch (e) {}
+render();
+</script>
 </body>
 </html>

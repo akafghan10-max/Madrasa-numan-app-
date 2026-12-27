@@ -2,7 +2,6 @@
 import pathlib
 import re
 import shutil
-import urllib.request
 
 SOURCE = "Madrasa Nu'man bin Thabit (RA) - Management System.html"
 WWW = pathlib.Path("www")
@@ -25,10 +24,6 @@ def replace(pattern, new):
     if count != 1:
         raise SystemExit(f"Expected one match for {pattern}, found {count}")
 
-
-request = urllib.request.Request("https://cdn.tailwindcss.com/3.4.16", headers={"User-Agent": "curl/8"})
-(VENDOR / "tailwind.js").write_bytes(urllib.request.urlopen(request, timeout=60).read())
-replace(r'<script src="https://cdn\.tailwindcss\.com"></script>', '<script src="vendor/tailwind.js"></script>')
 
 shutil.copy(MODULES / "chart.js/dist/chart.umd.js", VENDOR / "chart.js")
 replace(r'<script src="https://cdn\.jsdelivr\.net/npm/chart\.js"></script>', '<script src="vendor/chart.js"></script>')

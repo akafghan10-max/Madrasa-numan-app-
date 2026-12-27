@@ -70,7 +70,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 lang-ur min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container (No alert()/confirm() used) -->
+    <!-- Toast Notification Container (confirm() only before deleting data) -->
     <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
     <!-- App Wrapper -->
@@ -379,10 +379,53 @@
             ]
         };
 
-        let DB = JSON.parse(localStorage.getItem(DB_KEY)) || defaultDB;
+        // --- FEE MONTHS & STUDENT NUMBERS ---
+        const FIRST_FEE_MONTH = '2026-12'; // for records saved before startMonth existed
+
+        function monthKey(d = new Date()) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        }
+        function monthLabel(d = new Date()) {
+            return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        }
+        // Monthly fee for every month since admission, minus everything paid so far
+        function getBalance(s) {
+            const [y, m] = (s.startMonth || FIRST_FEE_MONTH).split('-').map(Number);
+            const now = new Date();
+            const months = Math.max(1, (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1);
+            return Math.max(0, Number(s.fee || 0) * months - Number(s.paid || 0));
+        }
+        function studentNum(id) {
+            return Number(String(id).split('-').pop()) || 0;
+        }
+        function makeStudentId(n) {
+            return `MNT-2026-${String(n).padStart(3, '0')}`;
+        }
+        function prepareDB(db) {
+            const used = [...db.students.map(s => s.id), ...db.fees.map(f => f.studentId),
+                ...db.hifz.map(h => h.studentId), ...db.exams.map(e => e.studentId),
+                ...Object.values(db.attendance).flatMap(day => Object.keys(day))];
+            db.studentSeq = Math.max(db.studentSeq || 0, ...used.map(studentNum));
+            const seen = new Set();
+            // Newest students are first, so walk backwards: the older record keeps its ID
+            for (let i = db.students.length - 1; i >= 0; i--) {
+                const s = db.students[i];
+                if (seen.has(s.id)) s.id = makeStudentId(++db.studentSeq);
+                seen.add(s.id);
+                if (!s.startMonth) s.startMonth = FIRST_FEE_MONTH;
+            }
+            return db;
+        }
+        function freshDB() {
+            return prepareDB(JSON.parse(JSON.stringify(defaultDB)));
+        }
+
+        let DB = JSON.parse(localStorage.getItem(DB_KEY));
+        DB = DB ? prepareDB(DB) : freshDB();
         function saveDB() {
             localStorage.setItem(DB_KEY, JSON.stringify(DB));
         }
+        saveDB();
 
         let currentPage = 'dashboard';
         let activeChart = null;
@@ -495,8 +538,8 @@
             const today = new Date().toISOString().split('T')[0];
             const attToday = DB.attendance[today] || {};
             const presentCount = Object.values(attToday).filter(v => v === 'P').length || DB.students.length;
-            const totalCollected = DB.students.reduce((s, x) => s + Number(x.paid || 0), 0);
-            const totalOutstanding = DB.students.reduce((s, x) => s + Math.max(0, Number(x.fee || 0) - Number(x.paid || 0)), 0);
+            const totalCollected = DB.fees.filter(f => f.month === monthLabel()).reduce((s, f) => s + Number(f.amount || 0), 0);
+            const totalOutstanding = DB.students.reduce((s, x) => s + getBalance(x), 0);
 
             el.innerHTML = `
                 <!-- Welcome Banner -->
@@ -647,9 +690,10 @@
             document.getElementById('student-form').onsubmit = (e) => {
                 e.preventDefault();
                 const fd = new FormData(e.target);
-                const nextNum = String(DB.students.length + 1).padStart(3, '0');
+                DB.studentSeq += 1;
                 DB.students.unshift({
-                    id: `MNT-2026-${nextNum}`,
+                    id: makeStudentId(DB.studentSeq),
+                    startMonth: monthKey(),
                     name: fd.get('name'),
                     father: fd.get('father'),
                     dept: fd.get('dept'),
@@ -693,6 +737,8 @@
         }
 
         function deleteStudent(id) {
+            const st = DB.students.find(s => s.id === id);
+            if (!st || !confirm(`کیا آپ واقعی "${st.name}" (${st.id}) کا ریکارڈ حذف کرنا چاہتے ہیں؟`)) return;
             DB.students = DB.students.filter(s => s.id !== id);
             saveDB();
             filterStudents();
@@ -700,8 +746,8 @@
         }
 
         function exportStudentsCSV() {
-            const rows = [['ID', 'Name', 'Father', 'Department', 'Class', 'Phone', 'Fee', 'Paid']];
-            DB.students.forEach(s => rows.push([s.id, s.name, s.father, getDeptName(s.dept), s.cls, s.phone, s.fee, s.paid]));
+            const rows = [['ID', 'Name', 'Father', 'Department', 'Class', 'Phone', 'Fee', 'Paid', 'Balance']];
+            DB.students.forEach(s => rows.push([s.id, s.name, s.father, getDeptName(s.dept), s.cls, s.phone, s.fee, s.paid, getBalance(s)]));
             exportCSV(rows, 'madrasa_students.csv');
         }
 
@@ -811,7 +857,7 @@
                     <h4 class="font-bold text-emerald-900 mb-4"><i class="fa-solid fa-receipt text-gold-500 ml-1"></i> فیس وصولی کا اندراج</h4>
                     <form id="fee-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <select name="studentId" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                            ${DB.students.map(s => `<option value="${s.id}">${s.name} (${s.id}) - بقایا: ${Math.max(0, s.fee - s.paid)}</option>`).join('')}
+                            ${DB.students.map(s => `<option value="${s.id}">${s.name} (${s.id}) - بقایا: ${getBalance(s)}</option>`).join('')}
                         </select>
                         <input required name="amount" type="number" placeholder="وصول شدہ رقم" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         <button type="submit" class="bg-emerald-900 text-white font-bold rounded-lg px-4 py-2 text-sm"><i class="fa-solid fa-plus ml-1"></i> رسید جاری کریں</button>
@@ -837,7 +883,7 @@
                 const amt = Number(fd.get('amount'));
                 const st = DB.students.find(x => x.id === sid);
                 if (st) st.paid = Number(st.paid || 0) + amt;
-                DB.fees.unshift({ id: `RCP-${1000 + DB.fees.length + 1}`, studentId: sid, month: 'December 2026', amount: amt, date: new Date().toISOString().split('T')[0], type: 'Monthly Fee' });
+                DB.fees.unshift({ id: `RCP-${1000 + DB.fees.length + 1}`, studentId: sid, month: monthLabel(), amount: amt, date: new Date().toISOString().split('T')[0], type: 'Monthly Fee' });
                 saveDB();
                 renderFees(el);
                 showToast(t('fee_saved'));
@@ -967,8 +1013,9 @@
         }
 
         function resetDemoData() {
+            if (!confirm('تمام موجودہ ریکارڈ مٹ جائے گا اور نمونے کا ڈیٹا آ جائے گا۔ کیا آپ کو یقین ہے؟')) return;
             localStorage.removeItem(DB_KEY);
-            DB = JSON.parse(JSON.stringify(defaultDB));
+            DB = freshDB();
             saveDB();
             navigate('dashboard');
             showToast('سیمپل ڈیٹا بحال کر دیا گیا۔');

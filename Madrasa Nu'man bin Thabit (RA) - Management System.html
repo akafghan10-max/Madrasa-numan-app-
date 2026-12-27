@@ -520,13 +520,30 @@
             return d ? d.name : id;
         }
 
-        function exportCSV(rows, filename) {
-            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        // In the Android app, downloads do not work, so write the file and open the share sheet
+        async function saveFile(filename, content, type) {
+            const cap = window.Capacitor;
+            if (cap?.isNativePlatform?.()) {
+                try {
+                    const { Filesystem, Share } = cap.Plugins;
+                    const { uri } = await Filesystem.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
+                    await Share.share({ title: filename, files: [uri] });
+                    return true;
+                } catch (err) {
+                    showToast('فائل محفوظ نہیں ہوئی۔', 'error');
+                    return false;
+                }
+            }
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
+            a.href = URL.createObjectURL(new Blob([content], { type }));
             a.download = filename;
             a.click();
+            return true;
+        }
+
+        function exportCSV(rows, filename) {
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            return saveFile(filename, "\uFEFF" + csv, 'text/csv;charset=utf-8;');
         }
 
         /* =========================================================
@@ -995,6 +1012,10 @@
                         <button onclick="downloadBackup()" class="bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
                             <i class="fa-solid fa-download"></i> بیک اپ ڈاؤن لوڈ کریں
                         </button>
+                        <label class="bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i> بیک اپ سے ریکارڈ واپس لائیں
+                            <input type="file" id="restore-input" class="hidden" onchange="restoreBackup(this)">
+                        </label>
                         <button onclick="resetDemoData()" class="bg-red-50 hover:bg-red-100 text-red-700 font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 border border-red-200">
                             <i class="fa-solid fa-rotate"></i> ڈیفالٹ سیمپل ڈیٹا بحال کریں
                         </button>
@@ -1003,13 +1024,43 @@
             `;
         }
 
-        function downloadBackup() {
-            const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `madrasa_backup_${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            showToast('مکمل ڈیٹا بیک اپ ڈاؤن لوڈ ہو گیا۔');
+        async function downloadBackup() {
+            const name = `madrasa_backup_${new Date().toISOString().split('T')[0]}.json`;
+            if (await saveFile(name, JSON.stringify(DB, null, 2), 'application/json')) {
+                showToast('بیک اپ فائل تیار ہو گئی۔ اسے محفوظ جگہ رکھیں۔');
+            }
+        }
+
+        // Text from a file is shown as HTML, so strip characters that could run code
+        function cleanValue(key, value) {
+            if (typeof value !== 'string') return value;
+            const text = value.replace(/[<>]/g, '');
+            return key === 'id' || key === 'studentId' ? text.replace(/["'`\\]/g, '') : text;
+        }
+        function parseBackup(text) {
+            const data = JSON.parse(text, cleanValue);
+            const lists = ['departments', 'students', 'teachers', 'hifz', 'fees', 'exams', 'books', 'hostel'];
+            if (!data || !lists.every(k => Array.isArray(data[k])) || typeof data.attendance !== 'object' || !data.attendance) {
+                throw new Error('not a backup file');
+            }
+            return prepareDB(data);
+        }
+        async function restoreBackup(input) {
+            const file = input.files[0];
+            input.value = '';
+            if (!file) return;
+            let data;
+            try {
+                data = parseBackup(await file.text());
+            } catch (err) {
+                showToast('یہ درست بیک اپ فائل نہیں ہے۔', 'error');
+                return;
+            }
+            if (!confirm(`موجودہ ریکارڈ کی جگہ بیک اپ (${data.students.length} طلبہ) آ جائے گا۔ کیا آپ کو یقین ہے؟`)) return;
+            DB = data;
+            saveDB();
+            changeLanguage(DB.lang || 'ur');
+            showToast('ریکارڈ واپس آ گیا۔');
         }
 
         function resetDemoData() {
